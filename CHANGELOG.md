@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.7.0
 
 - Added `LumenGrid`, a scrollable grid that builds cells on demand. Use a
   fixed `crossAxisCount`, or `LumenGrid.extent` to fit as many columns as the

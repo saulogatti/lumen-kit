@@ -67,6 +67,9 @@
 <li><span class="parameter" id="param-obscure"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">obscure</span> = <span class="default-value">false</span>, </span></li>
 <li><span class="parameter" id="param-keyboardType"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/services/TextInputType-class.html">TextInputType</a>?</span> <span class="parameter-name">keyboardType</span>, </span></li>
 <li><span class="parameter" id="param-textInputAction"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/services/TextInputAction.html">TextInputAction</a>?</span> <span class="parameter-name">textInputAction</span>, </span></li>
+<li><span class="parameter" id="param-textCapitalization"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/services/TextCapitalization.html">TextCapitalization</a></span> <span class="parameter-name">textCapitalization</span> = <span class="default-value">TextCapitalization.none</span>, </span></li>
+<li><span class="parameter" id="param-autocorrect"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">autocorrect</span> = <span class="default-value">true</span>, </span></li>
+<li><span class="parameter" id="param-enableSuggestions"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">enableSuggestions</span> = <span class="default-value">true</span>, </span></li>
 <li><span class="parameter" id="param-suffix"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">suffix</span>, </span></li>
 <li><span class="parameter" id="param-validator"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/FormFieldValidator.html">FormFieldValidator</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">validator</span>, </span></li>
 <li><span class="parameter" id="param-onSubmitted"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/ValueChanged.html">ValueChanged</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span>?</span> <span class="parameter-name">onSubmitted</span>, </span></li>
@@ -100,7 +103,9 @@ default to <code>null</code>.</p>
 <code>minLines</code> defaults to <code>null</code>, <code>maxLines</code> to 1 (or <code>null</code> for growth
 as layout permits), and <code>maxLength</code> to <code>null</code> (no character limit).</p>
 <p><code>keyboardType</code>, <code>textInputAction</code>, <code>inputFormatters</code>, and <code>autofillHints</code>
-are optional input settings passed to the underlying field. Optional
+are optional input settings passed to the underlying field.
+<code>textCapitalization</code> defaults to <a href="https://api.flutter.dev/flutter/services/TextCapitalization.html">TextCapitalization.none</a>; <code>autocorrect</code>
+and <code>enableSuggestions</code> default to <code>true</code>, matching <a href="https://pub.dev/documentation/material_ui/1.12.0/material_ui/TextFormField-class.html">TextFormField</a>. Optional
 parameters not otherwise specified default to <code>null</code>; a null
 <code>accentColor</code> uses the palette's primary color. <code>key</code> identifies the
 widget in the tree.</p>
@@ -124,6 +129,9 @@ widget in the tree.</p>
   this.obscure = false,
   this.keyboardType,
   this.textInputAction,
+  this.textCapitalization = TextCapitalization.none,
+  this.autocorrect = true,
+  this.enableSuggestions = true,
   this.suffix,
   this.validator,
   this.onSubmitted,
@@ -165,7 +173,7 @@ widget in the tree.</p>
 <footer>
   <span class="no-break">
     lumen_kit
-      1.6.0
+      1.7.0
   </span>
   
 </footer>
