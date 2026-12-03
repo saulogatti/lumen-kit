@@ -34,7 +34,7 @@ dependency).
 
 | Material | Lumen | Notes |
 | --- | --- | --- |
-| `TextField` / `TextFormField` | `LumenTextField(label:, controller:, onChanged:, validator:, errorText:, hint:, icon:, obscure:, keyboardType:, ...)` | `label` is required. Accepts `validator` (works inside a `Form`). `icon` is `IconData`, `suffix` is a `Widget`. |
+| `TextField` / `TextFormField` | `LumenTextField(label:, controller:, onChanged:, validator:, errorText:, hint:, icon:, obscure:, keyboardType:, textCapitalization:, autocorrect:, enableSuggestions:, ...)` | `label` is required. Accepts `validator` (works inside a `Form`). `icon` is `IconData`, `suffix` is a `Widget`. Keep `textCapitalization` when migrating (`.words` for names, `.characters` for codes); pass `autocorrect: false, enableSuggestions: false` for codes, e-mail and login fields. |
 | `SearchBar` / search field | `LumenSearchBar(onChanged:, hint:, onSubmitted:)` | Built-in clear button. |
 | `Switch` / `SwitchListTile` | `LumenSwitch(value:, onChanged:, label:)` | `label` becomes the tappable label (replaces the `ListTile`). |
 | `Checkbox` / `CheckboxListTile` | `LumenCheckbox(value:, onChanged:, label:, tristate:)` | |
