@@ -31,7 +31,9 @@ class LumenTextField extends StatefulWidget {
   /// as layout permits), and [maxLength] to `null` (no character limit).
   ///
   /// [keyboardType], [textInputAction], [inputFormatters], and [autofillHints]
-  /// are optional input settings passed to the underlying field. Optional
+  /// are optional input settings passed to the underlying field.
+  /// [textCapitalization] defaults to [TextCapitalization.none]; [autocorrect]
+  /// and [enableSuggestions] default to `true`, matching [TextFormField]. Optional
   /// parameters not otherwise specified default to `null`; a null
   /// [accentColor] uses the palette's primary color. [key] identifies the
   /// widget in the tree.
@@ -49,6 +51,9 @@ class LumenTextField extends StatefulWidget {
     this.obscure = false,
     this.keyboardType,
     this.textInputAction,
+    this.textCapitalization = TextCapitalization.none,
+    this.autocorrect = true,
+    this.enableSuggestions = true,
     this.suffix,
     this.validator,
     this.onSubmitted,
@@ -105,6 +110,24 @@ class LumenTextField extends StatefulWidget {
 
   /// Keyboard confirmation button action (next, finish…).
   final TextInputAction? textInputAction;
+
+  /// How the keyboard capitalizes typed text.
+  ///
+  /// Use [TextCapitalization.words] for names and
+  /// [TextCapitalization.characters] for codes. Default:
+  /// [TextCapitalization.none].
+  final TextCapitalization textCapitalization;
+
+  /// Whether the keyboard autocorrects typed text.
+  ///
+  /// Set to `false` for codes, e-mail addresses, and logins. Default: `true`.
+  final bool autocorrect;
+
+  /// Whether the keyboard shows input suggestions.
+  ///
+  /// Set to `false` with [autocorrect] for codes, e-mail addresses, and
+  /// logins. Default: `true`.
+  final bool enableSuggestions;
 
   /// Optional widget displayed at the end of the field.
   final Widget? suffix;
@@ -175,6 +198,9 @@ class _LumenTextFieldState extends State<LumenTextField> {
       obscureText: widget.obscure,
       keyboardType: widget.keyboardType,
       textInputAction: widget.textInputAction,
+      textCapitalization: widget.textCapitalization,
+      autocorrect: widget.autocorrect,
+      enableSuggestions: widget.enableSuggestions,
       enabled: widget.enabled,
       readOnly: widget.readOnly,
       autofocus: widget.autofocus,

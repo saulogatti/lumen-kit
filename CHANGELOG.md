@@ -36,6 +36,10 @@
   `dots`, `orb`, `gradientBorder`, and `glow`. Styles without gradients skip
   the orb and draw the plain accent border.
   ([#54](https://github.com/saulogatti/lumen-kit/issues/54))
+- `LumenTextField` accepts `textCapitalization`, `autocorrect`, and
+  `enableSuggestions`, passed to the inner `TextFormField` with Flutter's
+  defaults (`TextCapitalization.none`, `true`, `true`).
+  ([#62](https://github.com/saulogatti/lumen-kit/issues/62))
 
 ## 1.6.0
 

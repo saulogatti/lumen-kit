@@ -24,4 +24,35 @@ void main() {
     await tester.pump();
     expect(find.text('outro'), findsNothing);
   });
+
+  testWidgets('LumenTextField usa os padrões do Flutter para capitalização e sugestões', (
+    tester,
+  ) async {
+    await pumpBare(tester, const SizedBox(width: 320, child: LumenTextField(label: 'Nome')));
+
+    final field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.textCapitalization, TextCapitalization.none);
+    expect(field.autocorrect, isTrue);
+    expect(field.enableSuggestions, isTrue);
+  });
+
+  testWidgets('LumenTextField repassa capitalização, autocorreção e sugestões', (tester) async {
+    await pumpBare(
+      tester,
+      const SizedBox(
+        width: 320,
+        child: LumenTextField(
+          label: 'Código',
+          textCapitalization: .characters,
+          autocorrect: false,
+          enableSuggestions: false,
+        ),
+      ),
+    );
+
+    final field = tester.widget<TextField>(find.byType(TextField));
+    expect(field.textCapitalization, TextCapitalization.characters);
+    expect(field.autocorrect, isFalse);
+    expect(field.enableSuggestions, isFalse);
+  });
 }
