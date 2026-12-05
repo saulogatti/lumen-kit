@@ -1,5 +1,6 @@
 import 'package:lumen_kit/src/foundation/lumen_action_content.dart';
 import 'package:lumen_kit/src/foundation/lumen_pressable.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -9,6 +10,14 @@ import 'package:material_ui/material_ui.dart';
 /// Reused on all screens.
 class LumenCta extends StatelessWidget {
   /// Create a primary CTA with a gradient.
+  ///
+  /// [label] is the button text and [icon] is an optional leading icon.
+  /// A null [onPressed] disables the CTA. [busy] defaults to false and, when
+  /// true, shows a progress indicator and prevents interaction.
+  /// [gradient] defaults to the palette's accent gradient, [glowColor] to
+  /// its secondary color, and [foregroundColor] to a contrasting color for
+  /// the styled gradient. [borderRadius] defaults to 14 logical pixels.
+  /// [key] identifies the widget in the tree.
   const LumenCta({
     required this.label,
     required this.onPressed,
@@ -46,7 +55,7 @@ class LumenCta extends StatelessWidget {
 
   /// Text/icon color.
   ///
-  /// Default: `palette.backgroundDeep`.
+  /// Defaults to a contrasting color for the styled gradient.
   final Color? foregroundColor;
 
   /// Radius of button corners in logical pixels.
@@ -57,9 +66,10 @@ class LumenCta extends StatelessWidget {
     final p = LumenThemeExt.of(context).palette;
     final style = LumenStyle.of(context);
     final enabled = onPressed != null && !busy;
-    final g = gradient ?? p.accentGradient;
+    final fill = style.fill(gradient ?? p.accentGradient)!;
     final glow = glowColor ?? p.secondary;
-    final fg = foregroundColor ?? p.backgroundDeep;
+    final fg =
+        foregroundColor ?? lumenContrastingForeground(fill.colors, backdrop: p.surface, palette: p);
 
     return LumenPressable(
       onTap: onPressed,
@@ -68,7 +78,7 @@ class LumenCta extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
         decoration: BoxDecoration(
-          gradient: style.fill(g),
+          gradient: fill,
           borderRadius: style.radius(borderRadius),
           boxShadow: style.shadows(
             enabled

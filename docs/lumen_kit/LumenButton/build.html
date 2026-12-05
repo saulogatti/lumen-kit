@@ -112,12 +112,25 @@ Widget build(BuildContext context) {
   final palette = LumenThemeExt.of(context).palette;
   final style = LumenStyle.of(context);
   final enabled = onPressed != null &amp;&amp; !busy;
-  final accent = accentColor ?? palette.primary;
+  final toneColor = tone?.colorOf(palette).withValues(alpha: 1);
+  final accent = accentColor ?? toneColor ?? palette.primary;
 
-  final content = _buildContent(palette, accent);
+  final fill = variant == LumenButtonVariant.solid
+      ? style.fill(toneColor == null ? palette.accentGradient : _toneGradient(toneColor))
+      : null;
+  final fg = fill == null
+      ? accent
+      : lumenContrastingForeground(fill.colors, backdrop: palette.surface, palette: palette);
+  final content = LumenActionContent(
+    color: fg,
+    label: label,
+    icon: icon,
+    busy: busy,
+    expand: expand,
+  );
 
   final body = switch (variant) {
-    LumenButtonVariant.solid =&gt; _solid(context, palette, content, enabled),
+    LumenButtonVariant.solid =&gt; _solid(context, palette, toneColor, fill!, content, enabled),
     LumenButtonVariant.outline =&gt; _outline(context, palette, accent, content, enabled),
     LumenButtonVariant.ghost =&gt; _ghost(content),
   };
@@ -156,7 +169,11 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     lumen_kit
+<<<<<<< HEAD
       1.1.0
+=======
+      1.7.0
+>>>>>>> main
   </span>
   
 </footer>

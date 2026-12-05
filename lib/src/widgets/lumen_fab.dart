@@ -1,5 +1,6 @@
 import 'package:lumen_kit/src/foundation/lumen_action_content.dart';
 import 'package:lumen_kit/src/foundation/lumen_pressable.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -10,6 +11,17 @@ import 'package:material_ui/material_ui.dart';
 /// extended layout also shows [label]. Both use the active style's radius.
 class LumenFab extends StatelessWidget {
   /// Creates a compact or extended FAB when [label] is entered.
+  ///
+  /// [icon] is required; a non-null [label] adds text and makes the button
+  /// extended. A null [onPressed] disables it. [busy] defaults to `false`;
+  /// when true it shows a spinner and blocks presses.
+  ///
+  /// [gradient] defaults to the palette's accent gradient, [glowColor] to
+  /// its secondary color, and [foregroundColor] to a contrasting color.
+  /// [size] defaults to 56 and sets the compact diameter or extended height.
+  /// A non-null [heroTag] wraps the button in a hero. [semanticLabel] labels
+  /// the icon-only button and is ignored when [label] is present.
+  /// [key] identifies the widget in the tree.
   const LumenFab({
     required this.icon,
     required this.onPressed,
@@ -25,6 +37,15 @@ class LumenFab extends StatelessWidget {
   });
 
   /// Explicit constructor for extended mode.
+  ///
+  /// [icon] and [label] provide the button content. A null [onPressed]
+  /// disables it; [busy] defaults to `false` and, when true, shows a spinner
+  /// and blocks presses. The height is fixed at 56.
+  ///
+  /// [gradient] defaults to the palette's accent gradient, [glowColor] to
+  /// its secondary color, and [foregroundColor] to a contrasting color.
+  /// A non-null [heroTag] wraps the button in a hero. [key] identifies the
+  /// widget in the tree.
   const LumenFab.extended({
     required this.icon,
     required this.onPressed,
@@ -63,7 +84,7 @@ class LumenFab extends StatelessWidget {
 
   /// Text/icon color.
   ///
-  /// Default: `palette.backgroundDeep`.
+  /// Defaults to a contrasting color for the styled gradient.
   final Color? foregroundColor;
 
   /// Diameter in compact mode.
@@ -82,9 +103,11 @@ class LumenFab extends StatelessWidget {
     final palette = LumenThemeExt.of(context).palette;
     final style = LumenStyle.of(context);
     final enabled = onPressed != null && !busy;
-    final g = gradient ?? palette.accentGradient;
+    final fill = style.fill(gradient ?? palette.accentGradient)!;
     final glow = glowColor ?? palette.secondary;
-    final fg = foregroundColor ?? palette.backgroundDeep;
+    final fg =
+        foregroundColor ??
+        lumenContrastingForeground(fill.colors, backdrop: palette.surface, palette: palette);
     final extended = label != null;
 
     final radius = style.radius(size / 2);
@@ -102,7 +125,7 @@ class LumenFab extends StatelessWidget {
       height: size,
       width: extended ? null : size,
       decoration: BoxDecoration(
-        gradient: style.fill(g),
+        gradient: fill,
         borderRadius: radius,
         boxShadow: style.shadows(
           enabled

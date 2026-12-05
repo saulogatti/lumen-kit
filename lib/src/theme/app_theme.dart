@@ -1,3 +1,4 @@
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -7,7 +8,8 @@ import 'package:material_ui/material_ui.dart';
 /// Register a [LumenThemeExt] on an existing [ThemeData] to keep the app's own
 /// typography and Material settings.
 class AppTheme {
-  const AppTheme._();
+  // Private constructor that only blocks instantiation; nothing calls it.
+  const AppTheme._(); // coverage:ignore-line
 
   /// Default dark theme using the default palette.
   static ThemeData get dark => fromPalette(LumenPalette.defaultDark());
@@ -17,20 +19,27 @@ class AppTheme {
 
   /// Builds a theme from [primary] and optional [secondary] and [tertiary] colors.
   ///
-  /// Uses [LumenPalette.fromSeed] with [brightness], then passes the
-  /// resulting palette, [brightness], and [style] to [fromPalette].
+  /// Uses [LumenPalette.fromSeed] with [brightness] and the optional
+  /// [success], [warning], and [danger] colors, then passes the resulting
+  /// palette, [brightness], and [style] to [fromPalette].
   static ThemeData fromSeed({
     required Color primary,
     Color? secondary,
     Color? tertiary,
     Brightness brightness = Brightness.dark,
     LumenStyle style = LumenStyle.neon,
+    Color? success,
+    Color? warning,
+    Color? danger,
   }) => fromPalette(
     LumenPalette.fromSeed(
       primary: primary,
       secondary: secondary,
       tertiary: tertiary,
       brightness: brightness,
+      success: success,
+      warning: warning,
+      danger: danger,
     ),
     brightness: brightness,
     style: style,
@@ -57,18 +66,23 @@ class AppTheme {
     Brightness brightness = Brightness.dark,
     LumenStyle style = LumenStyle.neon,
   }) {
+    Color foregroundOn(Color fill) =>
+        lumenContrastingForeground(<Color>[fill], backdrop: p.surface, palette: p);
+
     final scheme = ColorScheme.fromSeed(
       dynamicSchemeVariant: .vibrant,
       brightness: brightness,
       seedColor: p.primary,
       primary: p.primary,
       secondary: p.secondary,
+      tertiary: p.tertiary,
       surface: p.surface,
-      onPrimary: p.backgroundDeep,
-      onSecondary: p.textPrimary,
+      onPrimary: foregroundOn(p.primary),
+      onSecondary: foregroundOn(p.secondary),
+      onTertiary: foregroundOn(p.tertiary),
       onSurface: p.textPrimary,
       error: p.danger,
-      onError: p.textPrimary,
+      onError: foregroundOn(p.danger),
     );
 
     final textTheme = TextTheme(

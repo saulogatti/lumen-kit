@@ -61,6 +61,7 @@
 <li><span class="parameter" id="param-icon"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/IconData-class.html">IconData</a>?</span> <span class="parameter-name">icon</span>, </span></li>
 <li><span class="parameter" id="param-busy"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">busy</span> = <span class="default-value">false</span>, </span></li>
 <li><span class="parameter" id="param-accentColor"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>?</span> <span class="parameter-name">accentColor</span>, </span></li>
+<li><span class="parameter" id="param-tone"><span class="type-annotation"><a href="../../lumen_kit/LumenStatusTone.html">LumenStatusTone</a>?</span> <span class="parameter-name">tone</span>, </span></li>
 <li><span class="parameter" id="param-borderRadius"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">borderRadius</span> = <span class="default-value">14</span>, </span></li>
 <li><span class="parameter" id="param-expand"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">expand</span> = <span class="default-value">false</span>, </span></li>
 </ol>})
@@ -68,6 +69,16 @@
     
 <section class="desc markdown">
   <p>Creates a neon button on the informed <code>variant</code>.</p>
+<p><code>label</code> is the button text, and <code>icon</code> is an optional leading icon.
+A null <code>onPressed</code> disables the button; <code>busy</code> defaults to false and,
+when true, shows a progress indicator and disables interaction.</p>
+<p><code>variant</code> defaults to <a href="../../lumen_kit/LumenButtonVariant.html">LumenButtonVariant.solid</a>. <code>tone</code> optionally
+selects a semantic palette color. <code>accentColor</code> overrides the outline
+or ghost color, or the solid shadow, but not the solid fill. Without an
+override these use the tone color, or the palette's primary color
+(secondary for the solid shadow) when no tone is set.
+<code>borderRadius</code> defaults to 14 logical pixels; <code>expand</code> defaults to false.
+<code>key</code> identifies the widget in the tree.</p>
 </section>
 
 
@@ -82,6 +93,7 @@
   this.icon,
   this.busy = false,
   this.accentColor,
+  this.tone,
   this.borderRadius = 14,
   this.expand = false,
 });</code></pre>
@@ -112,7 +124,11 @@
 <footer>
   <span class="no-break">
     lumen_kit
+<<<<<<< HEAD
       1.1.0
+=======
+      1.7.0
+>>>>>>> main
   </span>
   
 </footer>

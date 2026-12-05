@@ -8,6 +8,14 @@ import 'package:material_ui/material_ui.dart';
 /// Can be used directly via [showLumenDialog].
 class LumenDialog extends StatelessWidget {
   /// Creates a neon dialog with custom content.
+  ///
+  /// [title] is displayed in the header and [content] in a vertically
+  /// scrollable body. The body has unbounded height, so lists should use
+  /// `shrinkWrap: true` and [content] should not be a direct [Expanded].
+  /// [actions] defaults to an empty list and appears in the footer; [icon]
+  /// optionally precedes the title. [accent] defaults to the palette's
+  /// primary color, and [maxWidth] to 460 logical pixels. [key] identifies
+  /// the widget in the tree.
   const LumenDialog({
     required this.title,
     required this.content,
@@ -22,6 +30,10 @@ class LumenDialog extends StatelessWidget {
   final String title;
 
   /// Main content of the dialogue.
+  ///
+  /// It scrolls vertically when it does not fit, so the title and [actions]
+  /// stay visible. It is laid out with unbounded height: use
+  /// `shrinkWrap: true` on lists and avoid [Expanded] directly inside it.
   final Widget content;
 
   /// Actions displayed in the footer, aligned to the right.
@@ -87,7 +99,16 @@ class LumenDialog extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 18),
-                DefaultTextStyle.merge(style: text.bodyMedium ?? const TextStyle(), child: content),
+                // Scrolls when the screen is short (keyboard open, landscape)
+                // while the header and the actions stay in view.
+                Flexible(
+                  child: SingleChildScrollView(
+                    child: DefaultTextStyle.merge(
+                      style: text.bodyMedium ?? const TextStyle(),
+                      child: content,
+                    ),
+                  ),
+                ),
                 if (actions.isNotEmpty) ...<Widget>[
                   const SizedBox(height: 24),
                   // Wrap: long actions flow onto another line instead of overflowing.

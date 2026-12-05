@@ -7,6 +7,16 @@ import 'package:material_ui/material_ui.dart';
 /// If [value] is `null`, displays indeterminate animation.
 class LumenLinearProgress extends StatelessWidget {
   /// Creates a linear progress bar.
+  ///
+  /// [value] defaults to null for an indeterminate animation; a non-null
+  /// value is clamped to 0–1 for display. Reduced motion stops the animation.
+  /// [height] defaults to 6 and [borderRadius] to 999 logical pixels.
+  ///
+  /// [gradient] defaults to the palette's accent gradient, [glowColor] to
+  /// its secondary color, and [trackColor] to its surface outline with
+  /// `outlineAlpha(0.4)` applied. The active style controls gradient and glow
+  /// rendering. [semanticsLabel] optionally labels the indicator, which
+  /// announces determinate progress as a percentage. [key] identifies the widget.
   const LumenLinearProgress({
     super.key,
     this.value,
@@ -66,8 +76,13 @@ class LumenLinearProgress extends StatelessWidget {
             children: <Widget>[
               Container(color: track),
               if (value != null)
+                // The stack loosens its constraints, so without heightFactor
+                // the bar (a childless DecoratedBox) took zero height and the
+                // filled part never showed.
                 FractionallySizedBox(
+                  alignment: AlignmentDirectional.centerStart,
                   widthFactor: value!.clamp(0.0, 1.0),
+                  heightFactor: 1,
                   child: _GlowBar(gradient: g, glow: glow),
                 )
               else
@@ -177,6 +192,17 @@ class _IndeterminateBarState extends State<_IndeterminateBar> with SingleTickerP
 /// to the progress.
 class LumenCircularProgress extends StatefulWidget {
   /// Creates a circular progress indicator.
+  ///
+  /// [value] defaults to null for an indeterminate rotating arc; a non-null
+  /// value is clamped to 0–1 for display. Reduced motion stops rotation.
+  /// [size] defaults to 32 and [strokeWidth] to 3 logical pixels.
+  ///
+  /// [gradient] defaults to the palette's accent gradient and [trackColor] to
+  /// its surface outline with `outlineAlpha(0.4)` applied. [glowColor]
+  /// overrides the glow, which otherwise follows the arc gradient and appears
+  /// only in glow shadow styles. [semanticsLabel] optionally labels the
+  /// indicator, which announces determinate progress as a percentage. [key]
+  /// identifies the widget.
   const LumenCircularProgress({
     super.key,
     this.value,
@@ -204,10 +230,10 @@ class LumenCircularProgress extends StatefulWidget {
   /// Default: `palette.accentGradient`.
   final Gradient? gradient;
 
-  /// Optional glow color parameter for the circular indicator.
+  /// Color of the blurred glow behind the active arc.
   ///
-  /// The current painter uses the active arc [gradient] for the glow.
-  /// Setting this value has no visual effect.
+  /// Default: the arc [gradient], so the glow follows its colors. The glow is
+  /// drawn only when [LumenStyle.shadow] is [LumenShadowKind.glow].
   final Color? glowColor;
 
   /// Background circular trail color.
@@ -252,7 +278,6 @@ class _LumenCircularProgressState extends State<LumenCircularProgress>
     final p = LumenThemeExt.of(context).palette;
     final style = LumenStyle.of(context);
     final g = widget.gradient ?? p.accentGradient;
-    final glow = widget.glowColor ?? p.secondary;
     final track = widget.trackColor ?? p.surfaceOutline.outlineAlpha(0.4);
 
     return _ProgressSemantics(
@@ -270,7 +295,7 @@ class _LumenCircularProgressState extends State<LumenCircularProgress>
                 rotation: _ctrl.value,
                 gradient: style.fill(g)!,
                 showGlow: style.shadow == LumenShadowKind.glow,
-                glowColor: glow,
+                glowColor: widget.glowColor,
                 trackColor: track,
                 strokeWidth: widget.strokeWidth,
               ),
@@ -297,7 +322,9 @@ class _LumenCircularPainter extends CustomPainter {
   final double rotation;
   final Gradient gradient;
   final bool showGlow;
-  final Color glowColor;
+
+  /// Solid glow color, or `null` to blur the arc [gradient] instead.
+  final Color? glowColor;
   final Color trackColor;
   final double strokeWidth;
 
@@ -317,8 +344,13 @@ class _LumenCircularPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth
       ..strokeCap = StrokeCap.round
-      ..shader = gradient.createShader(rect)
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 6);
+    final solidGlow = glowColor;
+    if (solidGlow != null) {
+      glowPaint.color = solidGlow;
+    } else {
+      glowPaint.shader = gradient.createShader(rect);
+    }
     final arcPaint = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = strokeWidth
@@ -349,5 +381,6 @@ class _LumenCircularPainter extends CustomPainter {
       old.strokeWidth != strokeWidth ||
       old.trackColor != trackColor ||
       old.gradient != gradient ||
-      old.showGlow != showGlow;
+      old.showGlow != showGlow ||
+      old.glowColor != glowColor;
 }

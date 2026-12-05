@@ -19,9 +19,10 @@ dependency).
 
 | Material | Lumen | Notes |
 | --- | --- | --- |
-| `ElevatedButton`/`FilledButton` | `LumenButton(label:, onPressed:, icon:, busy:, expand:)` | `label` is a `String`. |
-| `OutlinedButton` | `LumenButton.outline(...)` | |
-| `TextButton` | `LumenButton.ghost(...)` | |
+| `ElevatedButton`/`FilledButton` | `LumenButton(label:, onPressed:, icon:, busy:, expand:, tone:)` | `label` is a `String`, kept on one line with an ellipsis when narrow. `tone: LumenStatusTone.x` fills a solid button with that palette color; `accentColor` only changes its shadow. |
+| destructive `FilledButton` (red, `colorScheme.error`) | `LumenButton.danger(...)` | Solid with `tone: LumenStatusTone.danger`. Don't fake it with `LumenButton.outline(accentColor: palette.danger)`. |
+| `OutlinedButton` | `LumenButton.outline(...)` | `tone:` colors border, text and icon. |
+| `TextButton` | `LumenButton.ghost(...)` | `tone:` colors text and icon. |
 | main call to action of a screen | `LumenCta(label:, onPressed:, icon:, busy:)` | Uses the style's gradient or solid fill. |
 | `IconButton` | `LumenIconButton(icon:, onPressed:, tooltip:)` | Variants `.solid`, `.ghost`; `shape: LumenIconButtonShape.rounded`. |
 | `FloatingActionButton` / `.extended` | `LumenFab(icon:, onPressed:)` / `LumenFab.extended(icon:, label:, onPressed:)` | `heroTag` is optional. Use a distinct tag for each Hero-enabled FAB on the same route. |
@@ -33,7 +34,7 @@ dependency).
 
 | Material | Lumen | Notes |
 | --- | --- | --- |
-| `TextField` / `TextFormField` | `LumenTextField(label:, controller:, onChanged:, validator:, errorText:, hint:, icon:, obscure:, keyboardType:, ...)` | `label` is required. Accepts `validator` (works inside a `Form`). `icon` is `IconData`, `suffix` is a `Widget`. |
+| `TextField` / `TextFormField` | `LumenTextField(label:, controller:, onChanged:, validator:, errorText:, hint:, icon:, obscure:, keyboardType:, textCapitalization:, autocorrect:, enableSuggestions:, ...)` | `label` is required. Accepts `validator` (works inside a `Form`). `icon` is `IconData`, `suffix` is a `Widget`. Keep `textCapitalization` when migrating (`.words` for names, `.characters` for codes); pass `autocorrect: false, enableSuggestions: false` for codes, e-mail and login fields. |
 | `SearchBar` / search field | `LumenSearchBar(onChanged:, hint:, onSubmitted:)` | Built-in clear button. |
 | `Switch` / `SwitchListTile` | `LumenSwitch(value:, onChanged:, label:)` | `label` becomes the tappable label (replaces the `ListTile`). |
 | `Checkbox` / `CheckboxListTile` | `LumenCheckbox(value:, onChanged:, label:, tristate:)` | |
@@ -41,9 +42,9 @@ dependency).
 | `Slider` | `LumenSlider(value:, onChanged:, min:, max:, divisions:, label:)` | |
 | `RangeSlider` | `LumenRangeSlider(values:, onChanged:, min:, max:, divisions:, labels:, onChangeEnd:)` | |
 | `DropdownButton(FormField)` | `LumenDropdown<T>(value:, items:, onChanged:, label:, validator:)` | Items: `LumenDropdownItem(value:, label:, icon:)` instead of `DropdownMenuItem`. |
-| `showDatePicker` | `showLumenDatePicker(context:, initialDate:, firstDate:, lastDate:)` | |
+| `showDatePicker` | `showLumenDatePicker(context:, initialDate:, firstDate:, lastDate:, helpText:)` | Kit dialog: month grid, year list and text input. `initialDate` is moved into range. Tests: no `DatePickerDialog`; find the day by text or semantics. |
 | date field | `LumenDatePicker(value:, firstDate:, lastDate:, onChanged:, label:)` | Read-only field that opens the picker. |
-| `showTimePicker` | `showLumenTimePicker(context:, initialTime:)` | |
+| `showTimePicker` | `showLumenTimePicker(context:, initialTime:, use24HourFormat:, initialEntryMode:)` | Kit dialog: hour and minute columns, AM/PM, text input. `initialEntryMode` keeps Material's `TimePickerEntryMode`. Tests: no `TimePickerDialog`; find the value by text or semantics. |
 | time field | `LumenTimePicker(value:, onChanged:, label:, use24HourFormat:)` | |
 | `FilterChip` / `ChoiceChip` | `LumenChip(label:, selected:, onSelected:)` | Ready-made groups: `LumenChoiceChips<T>(items:, value:, onChanged:)` (single) and `LumenFilterChips<T>(items:, values:, onChanged:)` (`Set<T>`, returns a new Set). Items: `LumenChipItem(value:, label:)`. |
 | quantity `+`/`−` | `LumenQuantityStepper(value:, onChanged:, min:, max:, step:)` | `int`. |

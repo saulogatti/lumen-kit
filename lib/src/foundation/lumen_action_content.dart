@@ -4,9 +4,25 @@ import 'package:material_ui/material_ui.dart';
 /// Default action content: spinner (when [busy]) or [icon], followed by the
 /// [label].
 ///
+/// The label stays on one line. When the row gets less width than it needs,
+/// the label is truncated with an ellipsis while the icon or spinner keeps its
+/// size.
+///
 /// Shared by buttons, CTA and FAB.
 class LumenActionContent extends StatelessWidget {
   /// Creates the content of an action.
+  ///
+  /// [color] applies to the text, icon, and spinner; [key] identifies this
+  /// widget. An optional [label] is shown on one line and ellipsized when
+  /// necessary. An optional [icon] precedes it; [busy], false by default,
+  /// replaces the icon with a spinner even when no icon was supplied. With
+  /// neither a label nor a leading item, the content is empty.
+  ///
+  /// [iconSize] and [spinnerSize] default to 18 and 16 logical pixels.
+  /// [gap] defaults to 10 logical pixels between leading content and text.
+  /// [expand] defaults to false; when a label is present, true makes the row
+  /// fill its available width and center its content. [textStyle] defaults
+  /// to the theme's `labelLarge`, with its color overridden by [color].
   const LumenActionContent({
     required this.color,
     super.key,
@@ -72,9 +88,13 @@ class LumenActionContent extends StatelessWidget {
       spacing: gap,
       children: <Widget>[
         ?leading,
-        Text(
-          label!,
-          style: (textStyle ?? Theme.of(context).textTheme.labelLarge)?.copyWith(color: color),
+        Flexible(
+          child: Text(
+            label!,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: (textStyle ?? Theme.of(context).textTheme.labelLarge)?.copyWith(color: color),
+          ),
         ),
       ],
     );

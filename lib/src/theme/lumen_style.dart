@@ -37,7 +37,7 @@ enum LumenBackgroundKind {
 /// Kit visual effect tokens: shadow, fill, surface, border and background.
 ///
 /// Independent of colors ([LumenPalette]) — any style works with any palette.
-/// Use a preset ([neon], [flat], [glass], [soft], [brutal]) or adjust via
+/// Use a preset ([neon], [vivid], [flat], [glass], [soft], [brutal]) or adjust via
 /// [copyWith]:
 /// ```dart
 /// AppTheme.fromPreset(LumenPreset.matrix, style: LumenStyle.flat);
@@ -46,7 +46,20 @@ enum LumenBackgroundKind {
 class LumenStyle {
   /// Creates a custom style.
   ///
-  /// Prefer to start from a preset with [copyWith].
+  /// Defaults reproduce [neon]; alternatively, start from a preset with
+  /// [copyWith]. [shadow] defaults to [LumenShadowKind.glow], and
+  /// [shadowStrength] defaults to 1 for glow and elevation opacity.
+  /// [gradients] defaults to true; false makes [fill] use the first gradient
+  /// color, but does not affect gradients drawn directly.
+  ///
+  /// [surfaceOpacity] defaults to 1 and scales [surfaceAlpha]; [blurSigma]
+  /// defaults to 0, disabling [frost]'s background blur. [radiusScale],
+  /// [borderScale], and [borderOpacity] default to 1 and scale radii, border
+  /// widths, and border alpha respectively. A zero border scale omits borders
+  /// made by [borderAll], but does not change input outline widths.
+  ///
+  /// [background] defaults to [LumenBackgroundKind.grid]; [orbs] defaults to
+  /// true and controls the background's default orbs, not an explicit list.
   const LumenStyle({
     this.shadow = LumenShadowKind.glow,
     this.shadowStrength = 1,
@@ -143,9 +156,17 @@ class LumenStyle {
     orbs: false,
   );
 
+  /// Neon turned up: stronger glow and thicker, brighter borders.
+  static const LumenStyle vivid = LumenStyle(
+    shadowStrength: 1.8,
+    borderScale: 1.5,
+    borderOpacity: 1.6,
+  );
+
   /// All presets, in displayed order.
   static const Map<String, LumenStyle> presets = <String, LumenStyle>{
     'neon': neon,
+    'vivid': vivid,
     'flat': flat,
     'glass': glass,
     'soft': soft,
@@ -188,8 +209,12 @@ class LumenStyle {
         );
       case LumenShadowKind.hard:
         return BoxShadow(color: s.color.withValues(alpha: 1), offset: const Offset(4, 4));
+      // `shadows` returns before calling `_adapt` for this kind; the case only keeps
+      // the switch exhaustive.
+      // coverage:ignore-start
       case LumenShadowKind.none:
         return const BoxShadow(color: Color(0x00000000));
+      // coverage:ignore-end
     }
   }
 

@@ -1,4 +1,5 @@
 import 'package:lumen_kit/src/foundation/lumen_pressable.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -8,6 +9,11 @@ import 'package:material_ui/material_ui.dart';
 /// An anchored badge appears at the child's upper-right corner.
 class LumenBadge extends StatelessWidget {
   /// Creates a badge with text or anchored to [child].
+  ///
+  /// [label] is shown unless [dot] is true (default false). [dense] defaults
+  /// to false and selects a smaller badge. [color] defaults to the palette's
+  /// danger color; [child] optionally anchors the badge. [key] identifies
+  /// the widget in the tree.
   const LumenBadge({
     required this.label,
     super.key,
@@ -18,6 +24,10 @@ class LumenBadge extends StatelessWidget {
   });
 
   /// "Dot" mode (no text), useful for indicating activity.
+  ///
+  /// [color] defaults to the palette's danger color; [child] optionally
+  /// anchors the dot. [key] identifies the widget in the tree. The badge
+  /// has an empty label and is not dense.
   const LumenBadge.dot({super.key, this.color, this.child}) : label = '', dot = true, dense = false;
 
   /// Text displayed inside the badge when [dot] is `false`.
@@ -43,10 +53,7 @@ class LumenBadge extends StatelessWidget {
     final style = LumenStyle.of(context);
     final c = color ?? p.danger;
 
-    // Keep text readable on any background color, including red.
-    final fg = ThemeData.estimateBrightnessForColor(c) == Brightness.dark
-        ? Colors.white
-        : Colors.black;
+    final fg = lumenContrastingForeground(<Color>[c], backdrop: p.surface);
 
     final Widget badge = Container(
       padding: switch ((dot, dense)) {
@@ -99,6 +106,10 @@ class LumenBadge extends StatelessWidget {
 /// Good for metadata in lists.
 class LumenTag extends StatelessWidget {
   /// Creates a compact tag for metadata or filters.
+  ///
+  /// [label] is displayed after the optional [icon]. [color] defaults to
+  /// the palette's primary color. [onTap] defaults to null, leaving the tag
+  /// non-interactive; [key] identifies the widget in the tree.
   const LumenTag({required this.label, super.key, this.color, this.icon, this.onTap});
 
   /// Text displayed in the tag.

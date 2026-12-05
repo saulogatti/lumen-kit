@@ -47,7 +47,7 @@
 <p><a href="https://github.com/saulogatti/lumen-kit/actions/workflows/ci.yml"><img src="https://github.com/saulogatti/lumen-kit/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <a href="https://codecov.io/gh/saulogatti/lumen-kit"><img src="https://codecov.io/gh/saulogatti/lumen-kit/graph/badge.svg?token=oU4zJUQCy9" alt="codecov"></a></p>
 <p>A Flutter widget kit with independently configurable colors and visual styles.
-Choose a palette and pair it with neon, flat, glass, soft, or brutal styling.</p>
+Choose a palette and pair it with neon, vivid, flat, glass, soft, or brutal styling.</p>
 <h2 id="whats-inside">What's inside</h2>
 <table>
 <thead>
@@ -67,7 +67,7 @@ Choose a palette and pair it with neon, flat, glass, soft, or brutal styling.</p
 </tr>
 <tr>
 <td>Structure</td>
-<td><code>LumenAppBar</code>, <code>LumenCard</code></td>
+<td><code>LumenAppBar</code>, <code>LumenSliverAppBar</code>, <code>LumenSliverList</code>, <code>LumenSliverGrid</code>, <code>LumenCard</code>, <code>LumenPanel</code></td>
 </tr>
 <tr>
 <td>Action</td>
@@ -75,7 +75,11 @@ Choose a palette and pair it with neon, flat, glass, soft, or brutal styling.</p
 </tr>
 <tr>
 <td>Input</td>
-<td><code>LumenTextField</code>, <code>LumenSwitch</code>, <code>LumenCheckbox</code>, <code>LumenRadio</code>, <code>LumenSlider</code>, <code>LumenRangeSlider</code>, <code>LumenDropdown</code>, <code>LumenSearchBar</code>, <code>LumenDatePicker</code>, <code>LumenTimePicker</code>, <code>LumenChip</code> (+ <code>LumenChoiceChips</code>, <code>LumenFilterChips</code>), <code>LumenQuantityStepper</code>, <code>LumenRating</code>, <code>LumenPinField</code></td>
+<td><code>LumenTextField</code>, <code>LumenSwitch</code>, <code>LumenCheckbox</code>, <code>LumenRadio</code>, <code>LumenSlider</code>, <code>LumenRangeSlider</code>, <code>LumenDropdown</code>, <code>LumenSearchBar</code>, <code>LumenDatePicker</code>, <code>LumenTimePicker</code>, <code>showLumenColorPicker</code>, <code>LumenColorField</code>, <code>LumenFileUpload</code>, <code>LumenFileUploadPanel</code>, <code>LumenChip</code> (+ <code>LumenChoiceChips</code>, <code>LumenFilterChips</code>), <code>LumenQuantityStepper</code>, <code>LumenNumberField</code>, <code>LumenRating</code>, <code>LumenPinField</code></td>
+</tr>
+<tr>
+<td>Motion</td>
+<td><code>LumenEntrance</code>, <code>LumenAnimatedSwitcher</code></td>
 </tr>
 <tr>
 <td>Feedback</td>
@@ -87,14 +91,70 @@ Choose a palette and pair it with neon, flat, glass, soft, or brutal styling.</p
 </tr>
 <tr>
 <td>Display</td>
-<td><code>LumenBadge</code>, <code>LumenTag</code>, <code>LumenAvatar</code>, <code>LumenAvatarGroup</code>, <code>LumenListTile</code>, <code>LumenList</code>, <code>LumenEmptyState</code>, <code>LumenDivider</code>, <code>LumenExpansionTile</code>, <code>LumenDataTable</code>, <code>LumenTableRow</code></td>
+<td><code>LumenBadge</code>, <code>LumenTag</code>, <code>LumenAvatar</code>, <code>LumenAvatarGroup</code>, <code>LumenListTile</code>, <code>LumenList</code>, <code>LumenGridTile</code>, <code>LumenGrid</code>, <code>LumenActionList</code>, <code>LumenEmptyState</code>, <code>LumenDivider</code>, <code>LumenExpansionTile</code>, <code>LumenDataTable</code>, <code>LumenTableRow</code>, <code>LumenTimeline</code></td>
 </tr>
 </tbody>
 </table>
 <p>The widgets take data, callbacks, and theme tokens so the app owns its business rules.</p>
+<h2 id="file-uploads">File uploads</h2>
+<p><code>LumenFileUpload</code> displays the name, status label, and progress of each file.
+The app owns file selection, drop handling, and uploads. <code>LumenUploadItem</code> is
+immutable: when a file's progress or status changes, rebuild the widget with
+a new list, replacing that item with <code>copyWith</code>.</p>
+<pre class="language-dart"><code class="language-dart">LumenFileUpload(
+  items: &lt;LumenUploadItem&gt;[
+    const LumenUploadItem(
+      name: 'invoice.pdf',
+      status: LumenUploadStatus.uploading,
+      statusLabel: 'Uploading',
+      progress: 0.65,
+    ),
+  ],
+)
+
+// On the next progress report:
+setState(() =&gt; _invoice = _invoice.copyWith(progress: 0.8));
+</code></pre>
+<p>Progress is a fraction from <code>0.0</code> to <code>1.0</code>. The constructor rejects values
+outside that range, including <code>NaN</code>, when assertions are enabled; without
+them, the row clamps the value it displays.
+<code>status</code> colors the label: pending uses muted text, uploading uses primary,
+completed uses success, and failed uses danger. Supply a localized
+<code>statusLabel</code> for each file. The gallery shows pending, uploading, completed,
+and failed files, and its Upload button simulates one upload.</p>
+<p><code>onRemove</code> adds a remove button to every row and <code>onRetry</code> a retry button to
+failed rows. Both receive the row index; update your list and rebuild.</p>
+<p><code>LumenFileUploadPanel</code> frames the list with an icon, a title, a hint, and an
+add button. It stays UI only: <code>onPick</code> opens whichever picker the app uses,
+and <code>highlighted</code> is set by the app's own drop handler while a drag is over
+the panel. <code>null</code> for <code>onPick</code> disables the button and <code>busy</code> shows its
+spinner.</p>
+<pre class="language-dart"><code class="language-dart">LumenFileUploadPanel(
+  title: 'Attach documents',
+  hint: 'PDF or PNG, up to 10 MB',
+  actionLabel: 'Choose files',
+  onPick: _pickFiles, // file_picker, camera, ...
+  highlighted: _dragging, // from desktop_drop or similar
+  items: _files,
+  onRemove: (index) =&gt; setState(() =&gt; _files = [..._files]..removeAt(index)),
+  onRetry: _restartUpload,
+)
+</code></pre>
+<h2 id="transitions">Transitions</h2>
+<p><code>LumenEntrance</code> reveals content once; give it a new key to replay.
+<code>LumenAnimatedSwitcher</code> animates between children with different types or keys.
+Both accept <code>duration</code>, <code>curve</code>, and a fractional slide <code>offset</code> (use
+<code>Offset.zero</code> for fade only), and show content immediately with reduced motion.
+They preserve the child's palette and visual style.</p>
+<pre class="language-dart"><code class="language-dart">LumenAnimatedSwitcher(
+  duration: const Duration(milliseconds: 350),
+  curve: Curves.easeInOut,
+  child: Text(status, key: ValueKey(status)),
+)
+</code></pre>
 <h2 id="requirements">Requirements</h2>
 <ul>
-<li>Dart <code>^3.13.0</code> and Flutter <code>&gt;=3.47.0</code>.</li>
+<li>Dart <code>^3.14.0</code> and Flutter <code>&gt;=3.50.0</code>.</li>
 <li>Use <code>package:material_ui/material_ui.dart</code> for the Material app and its
 widgets. <code>flutter/material.dart</code> and <code>material_ui</code> have distinct
 <code>ThemeData</code> and <code>Material</code> types. See the
@@ -104,21 +164,25 @@ when adding Lumen to an existing Flutter app.</li>
 <h2 id="installation">Installation</h2>
 <h3 id="published-package">Published package</h3>
 <p>Use the <a href="https://pub.dev/packages/lumen_kit">pub.dev release</a> for the published
-version. This example uses the <code>1.0.0</code> release constraints.</p>
+version. This example uses the <code>1.7.0</code> release constraints.</p>
 <pre class="language-yaml"><code class="language-yaml">dependencies:
-  lumen_kit: ^1.0.0
-  material_ui: ^1.7.0
+  lumen_kit: ^1.7.0
+  material_ui: ^1.11.1
 </code></pre>
 <h3 id="git-checkout">Git checkout</h3>
+<<<<<<< HEAD
 <p>To try the <code>1.1.0</code> code before it is released, pin a commit on the repository.
 The commit below includes the updates documented here and requires
 <code>material_ui ^1.10.0</code>.</p>
+=======
+<p>To try unreleased code from <code>main</code>, pin a commit on the repository instead.</p>
+>>>>>>> main
 <pre class="language-yaml"><code class="language-yaml">dependencies:
   lumen_kit:
     git:
       url: https://github.com/saulogatti/lumen-kit.git
-      ref: 43c30821d4b1f2460033a3dae1b290859cad3e69
-  material_ui: ^1.10.0
+      ref: &lt;commit-sha&gt;
+  material_ui: ^1.11.1
 </code></pre>
 <p>Run <code>flutter pub get</code> from your app after choosing an installation method.</p>
 <h2 id="minimum-usage">Minimum usage</h2>
@@ -181,7 +245,10 @@ Routes and overlays can sit above a scope that wraps only the caller.
 <h2 id="changing-colors">Changing colors</h2>
 <p>Widgets that use Lumen color tokens resolve the active palette. Explicit color
 overrides and typography supplied by the Material theme keep their own values.</p>
-<pre class="language-dart"><code class="language-dart">// 1. Preset ready: neon (default), matrix, synthwave, ultraviolet, ember.
+<pre class="language-dart"><code class="language-dart">// 1. Preset ready.
+//    Intense (LumenPreset.intense): neon (default), matrix, synthwave,
+//    ultraviolet, ember, plasma, volt, aurora.
+//    Soft, with pastel accents (LumenPreset.soft): peach, sky, sage, lavender.
 MaterialApp(theme: AppTheme.fromPreset(LumenPreset.matrix), home: ...);
 
 // 2. One or two colors: backgrounds, surfaces, texts, glows and gradients
@@ -189,7 +256,7 @@ MaterialApp(theme: AppTheme.fromPreset(LumenPreset.matrix), home: ...);
 MaterialApp(
   theme: AppTheme.fromSeed(
     primary: Colors.greenAccent,
-    secondary: Colors.orangeAccent, // optional
+    secondary: Colors.orangeAccent, // omit for a darker shade of primary
     brightness: Brightness.dark,     // or Brightness.light
   ),
   home: ...,
@@ -199,6 +266,25 @@ MaterialApp(
 final palette = LumenPalette.defaultDark().copyWith(primary: Colors.greenAccent);
 MaterialApp(theme: AppTheme.fromPalette(palette), home: ...);
 </code></pre>
+<h3 id="semantic-colors">Semantic colors</h3>
+<p><code>success</code> and <code>warning</code> use the <code>AppColors</code> defaults. <code>danger</code> uses
+<code>AppColors.danger</code> in dark palettes and the darker <code>AppColors.dangerLight</code> in
+light ones, which keeps AA contrast (4.5:1) on light surfaces. Pass your own
+colors to <code>AppTheme.fromSeed</code> or <code>LumenPalette.fromSeed</code>, for example the
+Material error color, which already follows brightness:</p>
+<pre class="language-dart"><code class="language-dart">MaterialApp(
+  theme: AppTheme.fromSeed(
+    primary: Colors.red,
+    brightness: Brightness.light,
+    danger: scheme.error,
+  ),
+  home: ...,
+);
+</code></pre>
+<p>A custom <code>danger</code> whose hue is within 30 degrees of <code>primary</code> and whose
+saturation is below 50% becomes 20% more saturated, so it does not read as an
+off-tone primary. Other colors are kept as given. Any palette also accepts
+semantic colors through <code>copyWith</code>.</p>
 <p><code>LumenThemeExt.lerp</code> interpolates palette changes during theme transitions.</p>
 <blockquote>
 <p><code>accentCyan</code>, <code>accentMagenta</code> and <code>accentBlue</code> became <code>primary</code>, <code>secondary</code>
@@ -222,6 +308,10 @@ shadow, fill, surface, border and background, and matches any palette:</p>
 <tr>
 <td><code>neon</code></td>
 <td>Colorful glow, gradients, grid + orbs (default)</td>
+</tr>
+<tr>
+<td><code>vivid</code></td>
+<td>Neon turned up: stronger glow and thicker, brighter borders</td>
 </tr>
 <tr>
 <td><code>flat</code></td>
@@ -318,11 +408,95 @@ when the system requests reduced motion. Transitions using
   child: child,
 );
 </code></pre>
+<h2 id="panel-with-effects">Panel with effects</h2>
+<p><code>LumenPanel</code> is a surface for a group of components. Without <code>effects</code> it is a
+plain themed surface; each <code>LumenPanelEffect</code> adds one decorative layer behind
+the content:</p>
+<table>
+<thead>
+<tr>
+<th>Effect</th>
+<th>Visual</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>grid</code></td>
+<td>Line grid in the accent color</td>
+</tr>
+<tr>
+<td><code>dots</code></td>
+<td>Dot grid in the accent color (<code>grid</code> wins when both are set)</td>
+</tr>
+<tr>
+<td><code>orb</code></td>
+<td>Soft light at the top right corner</td>
+</tr>
+<tr>
+<td><code>gradientBorder</code></td>
+<td>Border painted with the accent gradient</td>
+</tr>
+<tr>
+<td><code>glow</code></td>
+<td>Glow around the panel, adapted to the active style</td>
+</tr>
+</tbody>
+</table>
+<p>Styles without gradients (<code>flat</code>, <code>brutal</code>) skip the orb and draw the plain
+accent border. <code>accentColor</code> tints the border and every effect, and <code>onTap</code>
+makes the panel pressable.</p>
+<pre class="language-dart"><code class="language-dart">LumenPanel(
+  effects: const &lt;LumenPanelEffect&gt;{
+    LumenPanelEffect.grid,
+    LumenPanelEffect.orb,
+    LumenPanelEffect.gradientBorder,
+  },
+  child: Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: &lt;Widget&gt;[
+      const Text('Sales today'),
+      LumenButton.outline(label: 'OPEN REPORT', onPressed: open),
+    ],
+  ),
+)
+</code></pre>
+<h2 id="action-list">Action list</h2>
+<p><code>LumenActionList</code> takes a list of <code>LumenActionListItem</code> widgets. Each row can
+show a leading icon and up to two icon buttons. The action label serves as
+the tooltip and accessible name. Omit <code>onPressed</code> to disable a button.
+Give the list a bounded height so it can scroll when the rows exceed the
+available space. It builds rows on demand. Use <code>primary</code> to opt into the
+nearest <code>PrimaryScrollController</code>, <code>padding</code> to inset the list contents,
+and <code>spacing</code> to set the gap between rows. Omitted or <code>null</code> values default
+to <code>false</code>, <code>EdgeInsets.zero</code>, and <code>8</code> logical pixels, respectively.</p>
+<pre class="language-dart"><code class="language-dart">SizedBox(
+  height: 200,
+  child: LumenActionList(
+    items: &lt;LumenActionListItem&gt;[
+      LumenActionListItem(
+        title: 'Project brief',
+        subtitle: 'Updated today',
+        icon: Icons.description_outlined,
+        primaryAction: LumenListAction(
+          icon: Icons.edit_outlined,
+          label: 'Edit project brief',
+          onPressed: editBrief,
+        ),
+        secondaryAction: LumenListAction(
+          icon: Icons.archive_outlined,
+          label: 'Archive project brief',
+          onPressed: archiveBrief,
+        ),
+      ),
+    ],
+  ),
+)
+</code></pre>
 <h2 id="large-list-and-code">Large list and code</h2>
 <p><code>LumenList</code> builds rows on demand. Supply a <code>separatorBuilder</code> to add
 separators and an <code>empty</code> widget for zero items. Give the list a bounded
-viewport for large data sets. The Git version also exposes scroll options such
-as <code>physics</code>, <code>scrollDirection</code>, and <code>reverse</code>.</p>
+viewport for large data sets. Scroll options such as <code>shrinkWrap</code>, <code>physics</code>,
+<code>scrollDirection</code>, and <code>reverse</code> work as in <code>ListView</code>.</p>
 <pre class="language-dart"><code class="language-dart">LumenList(
   itemCount: events.length,
   empty: const LumenEmptyState(
@@ -332,6 +506,54 @@ as <code>physics</code>, <code>scrollDirection</code>, and <code>reverse</code>.
   itemBuilder: (context, i) =&gt; LumenListTile(
     title: events[i].title,
     onTap: () =&gt; open(events[i]),
+  ),
+)
+</code></pre>
+<p><code>LumenGrid</code> does the same for cells. The default constructor takes a fixed
+<code>crossAxisCount</code>; <code>LumenGrid.extent</code> fits as many columns as the width allows,
+each at most <code>maxCrossAxisExtent</code> wide. Cells are square unless you set
+<code>childAspectRatio</code> or <code>mainAxisExtent</code>. <code>LumenGridTile</code> is the vertical
+counterpart of <code>LumenListTile</code>: <code>leading</code> on top, then <code>title</code> and <code>subtitle</code>,
+with long text cut by an ellipsis.</p>
+<pre class="language-dart"><code class="language-dart">LumenGrid.extent(
+  maxCrossAxisExtent: 160,
+  mainAxisExtent: 124,
+  itemCount: modules.length,
+  itemBuilder: (context, i) =&gt; LumenGridTile(
+    title: modules[i].name,
+    subtitle: modules[i].summary,
+    leading: Icon(modules[i].icon),
+    selected: modules[i] == current,
+    onTap: () =&gt; open(modules[i]),
+  ),
+)
+</code></pre>
+<p>To scroll the app bar together with the body, use the sliver versions inside
+a <code>CustomScrollView</code>. <code>LumenSliverAppBar</code> stays at the top by default
+(<code>pinned</code>); set <code>floating</code> to bring it back as soon as the user scrolls up,
+and <code>expandedHeight</code> to start with a large title that collapses into the
+toolbar. It pads the status bar itself, so leave <code>Scaffold.appBar</code> empty, and
+set <code>primary: false</code> when the scroll view is not at the top of the screen.
+<code>LumenSliverList</code> and <code>LumenSliverGrid</code> take the same builders, <code>empty</code>, and
+grid options as <code>LumenList</code> and <code>LumenGrid</code>, plus a <code>padding</code>.</p>
+<pre class="language-dart"><code class="language-dart">Scaffold(
+  body: CustomScrollView(
+    slivers: &lt;Widget&gt;[
+      const LumenSliverAppBar(
+        title: 'Orders',
+        subtitle: '12 open',
+        expandedHeight: 140,
+      ),
+      LumenSliverList(
+        padding: const EdgeInsets.all(16),
+        itemCount: orders.length,
+        separatorBuilder: (context, i) =&gt; const SizedBox(height: 8),
+        itemBuilder: (context, i) =&gt; LumenListTile(
+          title: orders[i].name,
+          onTap: () =&gt; open(orders[i]),
+        ),
+      ),
+    ],
   ),
 )
 </code></pre>
@@ -345,8 +567,46 @@ or pasting takes the code from incomplete to complete. Assigning a complete
   onCompleted: submit,
 )
 </code></pre>
+<p><code>LumenNumberField</code> is a typed numeric field controlled by <code>value</code> (<code>double?</code>,
+<code>null</code> when empty) and <code>onChanged</code>. <code>decimals</code> sets the fraction digits,
+<code>min</code> and <code>max</code> apply when focus leaves or the field is submitted, and
+<code>decimalSeparator</code> and <code>groupSeparator</code> adapt it to the app's locale.</p>
+<pre class="language-dart"><code class="language-dart">LumenNumberField(
+  label: 'Price',
+  value: _price,
+  decimals: 2,
+  min: 0,
+  decimalSeparator: ',',
+  groupSeparator: '.',
+  padDecimals: true,
+  prefixText: r'R$ ',
+  onChanged: (double? v) =&gt; setState(() =&gt; _price = v),
+)
+</code></pre>
 <p><code>LumenBanner</code> stays visible until its parent removes it. To add a close
 button, pass an <code>onDismiss</code> callback that updates the parent's state.</p>
+<h2 id="timeline">Timeline</h2>
+<p><code>LumenTimeline</code> shows order or activity history as events joined by a line.
+Pass the events already sorted and <code>timestamp</code> already formatted: the kit
+doesn't sort or format dates. <code>highlightedIndex</code> marks the current event, and
+<code>tone</code> (or <code>accentColor</code>) colors each marker from the palette. The default
+constructor is a <code>Column</code> that fits inside cards and dialogs;
+<code>LumenTimeline.builder</code> scrolls and builds events on demand.</p>
+<pre class="language-dart"><code class="language-dart">LumenTimeline(
+  highlightedIndex: 0,
+  entries: &lt;LumenTimelineEntry&gt;[
+    for (final change in history)
+      LumenTimelineEntry(
+        title: change.label,
+        subtitle: change.authorName,
+        description: change.notes,
+        timestamp: formatDate(change.changedAt),
+        tone: change.isCanceled ? LumenStatusTone.danger : LumenStatusTone.success,
+        onTap: () =&gt; open(change),
+      ),
+  ],
+)
+</code></pre>
 <h2 id="button-variants">Button variants</h2>
 <pre class="language-dart"><code class="language-dart">Row(
   children: &lt;Widget&gt;[
@@ -364,6 +624,25 @@ flat and brutal, as does <code>LumenCta</code>.</li>
 <li><code>outline</code> — glow edge + translucent background. Secondary action.</li>
 <li><code>ghost</code> — only text/icon in accent color. Tertiary action.</li>
 </ul>
+<p>Pass a <code>LumenStatusTone</code> as <code>tone</code> to give any variant a semantic color from
+the palette. A solid button with a tone fills with that color instead of the
+accent gradient, and <code>LumenButton.danger</code> is the shortcut for destructive
+actions:</p>
+<pre class="language-dart"><code class="language-dart">showLumenDialog&lt;void&gt;(
+  context: context,
+  title: 'Delete category?',
+  accent: LumenThemeExt.of(context).palette.danger,
+  content: const Text('This cannot be undone.'),
+  actions: &lt;Widget&gt;[
+    LumenButton.ghost(label: 'Cancel', onPressed: () =&gt; Navigator.pop(context)),
+    LumenButton.danger(label: 'Delete', icon: Icons.delete_outline, onPressed: onDelete),
+  ],
+);
+</code></pre>
+<p><code>accentColor</code> still overrides the shadow of a solid button and the color of
+outline and ghost buttons, but never the solid fill.</p>
+<p>Labels stay on one line. In a narrow space, the label is truncated with an
+ellipsis instead of overflowing.</p>
 <h2 id="selection-inputs">Selection inputs</h2>
 <pre class="language-dart"><code class="language-dart">LumenSwitch(value: on, onChanged: (v) =&gt; setState(() =&gt; on = v));
 
@@ -386,6 +665,7 @@ LumenDropdown&lt;String&gt;(
   onChanged: (v) =&gt; setState(() =&gt; current = v ?? current),
 );
 
+// Opens the kit's month grid, with a year list and a text field.
 LumenDatePicker(
   label: 'Start',
   value: date,
@@ -394,10 +674,31 @@ LumenDatePicker(
   onChanged: (d) =&gt; setState(() =&gt; date = d),
 );
 
+// Hour and minute columns, AM/PM in 12-hour format, and a text input mode.
 LumenTimePicker(
   label: 'Time',
   value: time,
   onChanged: (t) =&gt; setState(() =&gt; time = t),
+);
+
+// Saturation/brightness area, hue track, hex field, and swatches.
+// The default swatches are the palette accents; pass [] to hide them.
+final Color? picked = await showLumenColorPicker(
+  context: context,
+  initialColor: color,
+  swatches: const &lt;Color&gt;[Color(0xFF00E5FF), Color(0xFFFF4081), Color(0xFFFFD740)],
+);
+if (picked != null) {
+  setState(() =&gt; color = picked);
+}
+
+// Read-only field that opens the picker. showAlpha adds an opacity track,
+// and translucent colors show as #AARRGGBB over a checkerboard.
+LumenColorField(
+  label: 'Accent',
+  value: color,
+  showAlpha: true,
+  onChanged: (c) =&gt; setState(() =&gt; color = c),
 );
 
 LumenRangeSlider(
@@ -580,7 +881,11 @@ To use just the widgets, without any themes, import
 <footer>
   <span class="no-break">
     lumen_kit
+<<<<<<< HEAD
       1.1.0
+=======
+      1.7.0
+>>>>>>> main
   </span>
   
 </footer>

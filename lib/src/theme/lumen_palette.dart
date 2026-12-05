@@ -10,141 +10,6 @@ import 'package:material_ui/material_ui.dart';
 /// [LumenPalette.fromSeed] or a [LumenPreset].
 @immutable
 class LumenPalette {
-  /// Creates a complete palette for the neon theme.
-  /// Gradients are optional: when omitted, they are derived from the background
-  /// and accents, and monitor any changes made via [copyWith].
-  /// [accentCyan], [accentMagenta] and [accentBlue] are old aliases of [primary],
-  /// [secondary] and [tertiary], maintained for compatibility only.
-  const LumenPalette({
-    required this.backgroundDeep,
-    required this.backgroundMid,
-    required this.backgroundSoft,
-    required this.surface,
-    required this.surfaceOutline,
-    required this.surfaceHighlight,
-    required this.textPrimary,
-    required this.textSecondary,
-    required this.textMuted,
-    required this.success,
-    required this.warning,
-    required this.danger,
-    Color? primary,
-    Color? secondary,
-    Color? tertiary,
-    this._backgroundGradient,
-    this._accentGradient,
-    @Deprecated('Use primary') Color? accentCyan,
-    @Deprecated('Use secondary') Color? accentMagenta,
-    @Deprecated('Use tertiary') Color? accentBlue,
-  }) : assert(
-         (primary ?? accentCyan) != null &&
-             (secondary ?? accentMagenta) != null &&
-             (tertiary ?? accentBlue) != null,
-         'primary, secondary and tertiary are required.',
-       ),
-       primary = primary ?? accentCyan ?? const Color(0x00000000),
-       secondary = secondary ?? accentMagenta ?? const Color(0x00000000),
-       tertiary = tertiary ?? accentBlue ?? const Color(0x00000000);
-
-  /// Default palette — same colors displayed in [AppColors].
-  factory LumenPalette.defaultDark() => const LumenPalette(
-    backgroundDeep: AppColors.backgroundDeep,
-    backgroundMid: AppColors.backgroundMid,
-    backgroundSoft: AppColors.backgroundSoft,
-    surface: AppColors.surface,
-    surfaceOutline: AppColors.surfaceOutline,
-    surfaceHighlight: AppColors.surfaceHighlight,
-    primary: AppColors.accentCyan,
-    secondary: AppColors.accentMagenta,
-    tertiary: AppColors.accentBlue,
-    textPrimary: AppColors.textPrimary,
-    textSecondary: AppColors.textSecondary,
-    textMuted: AppColors.textMuted,
-    success: AppColors.success,
-    warning: AppColors.warning,
-    danger: AppColors.danger,
-    backgroundGradient: AppColors.backgroundGradient,
-    accentGradient: AppColors.accentGradient,
-  );
-
-  /// Generates a palette from [primary] and optional [secondary] and [tertiary].
-  ///
-  /// When omitted, [secondary] uses a hue 150 degrees from [primary], and
-  /// [tertiary] blends the two along the shorter hue arc. Background and text
-  /// tones use the tertiary hue and the requested [brightness]. Success,
-  /// warning, and danger use the kit defaults.
-  ///
-  /// ```dart
-  /// AppTheme.fromPalette(
-  ///   LumenPalette.fromSeed(primary: Colors.greenAccent),
-  ///   brightness: Brightness.dark,
-  /// );
-  /// ```
-  factory LumenPalette.fromSeed({
-    required Color primary,
-    Color? secondary,
-    Color? tertiary,
-    Brightness brightness = Brightness.dark,
-  }) {
-    final p = HSLColor.fromColor(primary);
-    final s = secondary != null ? HSLColor.fromColor(secondary) : p.withHue((p.hue + 150) % 360);
-    final sec = s.toColor();
-    // Halfway along the shorter hue arc: orange +
-    // pink produces red rather than cyan.
-    final delta = ((s.hue - p.hue + 540) % 360) - 180;
-    final ter =
-        tertiary ?? HSLColor.lerp(p, s, 0.5)!.withHue((p.hue + delta / 2 + 360) % 360).toColor();
-
-    // Backgrounds and text inherit the intermediate accent hue, like the default
-    // (dark blue under cyan + magenta).
-    final hue = HSLColor.fromColor(ter).hue;
-    Color tone(double saturation, double lightness, [double alpha = 1]) =>
-        HSLColor.fromAHSL(alpha, hue, saturation, lightness).toColor();
-
-    final dark = brightness == Brightness.dark;
-    return LumenPalette(
-      backgroundDeep: dark ? tone(0.5, 0.04) : tone(0.3, 0.96),
-      backgroundMid: dark ? tone(0.5, 0.09) : tone(0.3, 1),
-      backgroundSoft: dark ? tone(0.5, 0.15) : tone(0.3, 0.98),
-      surface: dark ? tone(0.5, 0.15) : tone(0.3, 0.995),
-      // Light outlines use faint black, as in LumenPalette.light.
-      // A primary at 25% would make outlineAlpha apply 0.6–0.9 and draw an
-      // almost opaque border. In dark mode, cyan at 20% remains the token
-      // that widgets treat as absolute alpha.
-      surfaceOutline: dark ? primary.withValues(alpha: 0.2) : const Color(0x15000000),
-      surfaceHighlight: dark ? primary.withValues(alpha: 0.1) : const Color(0x08000000),
-      primary: primary,
-      secondary: sec,
-      tertiary: ter,
-      textPrimary: dark ? tone(1, 0.96) : tone(0.3, 0.06),
-      textSecondary: dark ? tone(1, 0.96, 0.7) : tone(0.15, 0.27),
-      textMuted: dark ? tone(1, 0.96, 0.5) : tone(0.1, 0.52),
-      success: AppColors.success,
-      warning: AppColors.warning,
-      danger: AppColors.danger,
-    );
-  }
-
-  /// Clear variant with default accents.
-  factory LumenPalette.light() => const LumenPalette(
-    backgroundDeep: Color(0xFFF5F5F5),
-    backgroundMid: Color(0xFFFFFFFF),
-    backgroundSoft: Color(0xFFFAFAFA),
-    surface: Color(0xFFFEFEFE),
-    surfaceOutline: Color(0x15000000),
-    surfaceHighlight: Color(0x08000000),
-    primary: AppColors.accentCyan,
-    secondary: AppColors.accentMagenta,
-    tertiary: AppColors.accentBlue,
-    textPrimary: Color(0xFF0D0D0D),
-    textSecondary: Color(0xFF424242),
-    textMuted: Color(0xFF858585),
-    success: AppColors.success,
-    warning: AppColors.warning,
-    danger: AppColors.danger,
-    accentGradient: AppColors.accentGradient,
-  );
-
   /// Deeper tone of the application background.
   final Color backgroundDeep;
 
@@ -192,7 +57,200 @@ class LumenPalette {
   final Color danger;
 
   final LinearGradient? _backgroundGradient;
+
   final LinearGradient? _accentGradient;
+
+  /// Creates a complete palette for the neon theme.
+  ///
+  /// The required [backgroundDeep], [backgroundMid], and [backgroundSoft]
+  /// provide background tones; [surface], [surfaceOutline], and
+  /// [surfaceHighlight] provide surface tokens. [textPrimary], [textSecondary],
+  /// and [textMuted] supply text colors, while [success], [warning], and
+  /// [danger] supply semantic colors.
+  ///
+  /// Supply each of [primary], [secondary], and [tertiary], or its deprecated
+  /// alias [accentCyan], [accentMagenta], or [accentBlue], respectively.
+  /// The modern name takes precedence when both are given. Missing accents
+  /// trigger an assertion in debug mode and fall back to transparent in
+  /// release mode.
+  ///
+  /// Optional `backgroundGradient` and `accentGradient` override the derived
+  /// gradients. When omitted, the gradients are derived from the corresponding
+  /// background tones or accents. [copyWith] recalculates a gradient when its
+  /// corresponding colors change unless a replacement gradient is provided.
+  const LumenPalette({
+    required this.backgroundDeep,
+    required this.backgroundMid,
+    required this.backgroundSoft,
+    required this.surface,
+    required this.surfaceOutline,
+    required this.surfaceHighlight,
+    required this.textPrimary,
+    required this.textSecondary,
+    required this.textMuted,
+    required this.success,
+    required this.warning,
+    required this.danger,
+    Color? primary,
+    Color? secondary,
+    Color? tertiary,
+    this._backgroundGradient,
+    this._accentGradient,
+    @Deprecated('Use primary') Color? accentCyan,
+    @Deprecated('Use secondary') Color? accentMagenta,
+    @Deprecated('Use tertiary') Color? accentBlue,
+  }) : assert(
+         (primary ?? accentCyan) != null &&
+             (secondary ?? accentMagenta) != null &&
+             (tertiary ?? accentBlue) != null,
+         'primary, secondary and tertiary are required.',
+       ),
+       primary = primary ?? accentCyan ?? const Color(0x00000000),
+       secondary = secondary ?? accentMagenta ?? const Color(0x00000000),
+       tertiary = tertiary ?? accentBlue ?? const Color(0x00000000);
+
+  /// Default palette — same colors displayed in [AppColors].
+  ///
+  /// Takes no arguments and uses the kit's dark background, surface, accent,
+  /// text, and semantic colors, along with its background and accent gradients.
+  factory LumenPalette.defaultDark() => const LumenPalette(
+    backgroundDeep: AppColors.backgroundDeep,
+    backgroundMid: AppColors.backgroundMid,
+    backgroundSoft: AppColors.backgroundSoft,
+    surface: AppColors.surface,
+    surfaceOutline: AppColors.surfaceOutline,
+    surfaceHighlight: AppColors.surfaceHighlight,
+    primary: AppColors.accentCyan,
+    secondary: AppColors.accentMagenta,
+    tertiary: AppColors.accentBlue,
+    textPrimary: AppColors.textPrimary,
+    textSecondary: AppColors.textSecondary,
+    textMuted: AppColors.textMuted,
+    success: AppColors.success,
+    warning: AppColors.warning,
+    danger: AppColors.danger,
+    backgroundGradient: AppColors.backgroundGradient,
+    accentGradient: AppColors.accentGradient,
+  );
+
+  /// Generates a palette from [primary] and optional [secondary] and [tertiary].
+  ///
+  /// When omitted, [secondary] keeps the hue and saturation of [primary] at
+  /// 80% of its HSL lightness. By default,
+  /// [tertiary] blends the two along the shorter hue arc. Background and text
+  /// tones use the tertiary hue and the requested [brightness], which defaults
+  /// to [Brightness.dark]. Success,
+  /// warning, and danger use the kit defaults.
+  ///
+  /// ```dart
+  /// AppTheme.fromPalette(
+  ///   LumenPalette.fromSeed(primary: Colors.greenAccent),
+  ///   brightness: Brightness.dark,
+  /// );
+  /// ```
+  ///
+  /// [success], [warning], and [danger] override the kit's semantic colors when
+  /// set. Omitted values stay [AppColors.success] and [AppColors.warning], and
+  /// [danger] defaults to [AppColors.danger] in dark mode and
+  /// [AppColors.dangerLight] in light mode.
+  ///
+  /// A custom [danger] becomes 20% more saturated only when both of these
+  /// hold: its hue is less than 30 degrees from [primary] on the shorter arc, and
+  /// its saturation is below 50%. Colors at or above 50% saturation, and colors
+  /// 30 degrees or farther away, are kept as given.
+  factory LumenPalette.fromSeed({
+    required Color primary,
+    Color? secondary,
+    Color? tertiary,
+    Brightness brightness = Brightness.dark,
+    Color? success,
+    Color? warning,
+    Color? danger,
+  }) {
+    final p = HSLColor.fromColor(primary);
+    final s = secondary != null
+        ? HSLColor.fromColor(secondary)
+        : p.withLightness(p.lightness * 0.8);
+    final sec = s.toColor();
+    final successResult = success ?? AppColors.success;
+    final warningResult = warning ?? AppColors.warning;
+    final dark = brightness == Brightness.dark;
+    final dangerResult = danger ?? (dark ? AppColors.danger : AppColors.dangerLight);
+    // Dull danger sitting on the primary hue is hard to tell apart from it.
+    // Measure the shorter arc so hues across 0° still count as nearby, and
+    // leave vivid colors (50% saturation or more) untouched.
+    var dangerColor = dangerResult;
+    if (danger != null) {
+      final dangerHSL = HSLColor.fromColor(danger);
+      final hueDistance = ((dangerHSL.hue - p.hue + 540) % 360) - 180;
+      if (hueDistance.abs() < 30 && dangerHSL.saturation < 0.5) {
+        dangerColor = dangerHSL.withSaturation(dangerHSL.saturation * 1.2).toColor();
+      }
+    }
+    final successHSL = HSLColor.fromColor(successResult);
+    final warningHSL = HSLColor.fromColor(warningResult);
+
+    // Halfway along the shorter hue arc: orange +
+    // pink produces red rather than cyan.
+    final delta = ((s.hue - p.hue + 540) % 360) - 180;
+    final ter =
+        tertiary ?? HSLColor.lerp(p, s, 0.5)!.withHue((p.hue + delta / 2 + 360) % 360).toColor();
+
+    // Backgrounds and text inherit the intermediate accent hue, like the default
+    // (dark blue under cyan + magenta).
+    final hue = HSLColor.fromColor(ter).hue;
+    Color tone(double saturation, double lightness, [double alpha = 1]) =>
+        HSLColor.fromAHSL(alpha, hue, saturation, lightness).toColor();
+
+    return LumenPalette(
+      backgroundDeep: dark ? tone(0.5, 0.04) : tone(0.3, 0.96),
+      backgroundMid: dark ? tone(0.5, 0.09) : tone(0.3, 1),
+      backgroundSoft: dark ? tone(0.5, 0.15) : tone(0.3, 0.98),
+      surface: dark ? tone(0.5, 0.15) : tone(0.3, 0.995),
+      // Light outlines use faint black, as in LumenPalette.light.
+      // A primary at 25% would make outlineAlpha apply 0.6–0.9 and draw an
+      // almost opaque border. In dark mode, cyan at 20% remains the token
+      // that widgets treat as absolute alpha.
+      surfaceOutline: dark ? primary.withValues(alpha: 0.2) : const Color(0x15000000),
+      surfaceHighlight: dark ? primary.withValues(alpha: 0.1) : const Color(0x08000000),
+      primary: primary,
+      secondary: sec,
+      tertiary: ter,
+      textPrimary: dark ? tone(1, 0.96) : tone(0.3, 0.06),
+      textSecondary: dark ? tone(1, 0.96, 0.7) : tone(0.15, 0.27),
+      textMuted: dark ? tone(1, 0.96, 0.5) : tone(0.1, 0.52),
+      success: successHSL.toColor(),
+      warning: warningHSL.toColor(),
+      danger: dangerColor,
+    );
+  }
+
+  /// Clear variant with default accents.
+  ///
+  /// Takes no arguments and uses light background, surface, and text colors
+  /// with the kit's default accents and accent gradient. Its background
+  /// gradient is derived from the light background tones.
+  ///
+  /// Uses [AppColors.dangerLight] for [danger], which keeps AA contrast on the
+  /// light surfaces.
+  factory LumenPalette.light() => const LumenPalette(
+    backgroundDeep: Color(0xFFF5F5F5),
+    backgroundMid: Color(0xFFFFFFFF),
+    backgroundSoft: Color(0xFFFAFAFA),
+    surface: Color(0xFFFEFEFE),
+    surfaceOutline: Color(0x15000000),
+    surfaceHighlight: Color(0x08000000),
+    primary: AppColors.accentCyan,
+    secondary: AppColors.accentMagenta,
+    tertiary: AppColors.accentBlue,
+    textPrimary: Color(0xFF0D0D0D),
+    textSecondary: Color(0xFF424242),
+    textMuted: Color(0xFF858585),
+    success: AppColors.success,
+    warning: AppColors.warning,
+    danger: AppColors.dangerLight,
+    accentGradient: AppColors.accentGradient,
+  );
 
   /// Old alias of [tertiary].
   @Deprecated('Use tertiary')
@@ -320,15 +378,55 @@ enum LumenPreset {
   ultraviolet(Color(0xFF8C5BFF), Color(0xFF2E9BFF)),
 
   /// Red and amber.
-  ember(Color(0xFFFF3B3B), Color(0xFFFFB020));
+  ember(Color(0xFFFF3B3B), Color(0xFFFFB020)),
 
-  LumenPreset(this.primary, this.secondary);
+  /// Intense: hot magenta against electric cyan.
+  plasma(Color(0xFFFF2BD6), Color(0xFF00F0FF)),
+
+  /// Intense: electric yellow and lime.
+  volt(Color(0xFFE6FF00), Color(0xFF7CFF00)),
+
+  /// Intense: neon mint against violet.
+  aurora(Color(0xFF00FFA3), Color(0xFF7B61FF)),
+
+  /// Soft: pastel orange and coral.
+  peach(Color(0xFFFFB38A), Color(0xFFFF9AA2)),
+
+  /// Soft: pastel blue and periwinkle.
+  sky(Color(0xFF8EC5FF), Color(0xFFB5B9FF)),
+
+  /// Soft: pastel green and teal.
+  sage(Color(0xFFA8D5BA), Color(0xFF8FCFC4)),
+
+  /// Soft: pastel violet and pink.
+  lavender(Color(0xFFC9B6FF), Color(0xFFF0B6E8));
+
+  /// Presets with saturated accents, close to the kit's original neon look.
+  static const List<LumenPreset> intense = <LumenPreset>[
+    neon,
+    matrix,
+    synthwave,
+    ultraviolet,
+    ember,
+    plasma,
+    volt,
+    aurora,
+  ];
+
+  /// Presets with pastel accents, for a calmer look on the same components.
+  static const List<LumenPreset> soft = <LumenPreset>[peach, sky, sage, lavender];
 
   /// Preset's primary accent.
   final Color primary;
 
   /// Secondary accent of the preset.
   final Color secondary;
+
+  /// Defines a preset's [primary] and [secondary] accent colors.
+  ///
+  /// Enum values use these colors to generate palettes; the neon value instead
+  /// selects the kit's exact dark or light default palette.
+  LumenPreset(this.primary, this.secondary);
 
   /// Generates the preset palette.
   ///
@@ -355,18 +453,20 @@ enum LumenPreset {
 /// )
 /// ```
 class LumenScope extends InheritedWidget {
+  /// Palette and style provided to the subtree.
+  final LumenThemeExt data;
+
   /// Applies [palette] and [style] to [child].
   ///
-  /// The default [style] is [LumenStyle.neon].
+  /// [palette] and [child] are required; [key] identifies the scope.
+  /// [style] defaults to [LumenStyle.neon]. Descendants resolve this scope
+  /// before a theme extension, until another scope overrides it.
   LumenScope({
     required LumenPalette palette,
     required super.child,
     LumenStyle style = LumenStyle.neon,
     super.key,
   }) : data = LumenThemeExt(palette: palette, style: style);
-
-  /// Palette and style provided to the subtree.
-  final LumenThemeExt data;
 
   @override
   bool updateShouldNotify(LumenScope oldWidget) =>
@@ -378,9 +478,6 @@ class LumenScope extends InheritedWidget {
 /// Use [of] to resolve local scopes and defaults as well.
 @immutable
 class LumenThemeExt extends ThemeExtension<LumenThemeExt> {
-  /// Creates a theme extension that carries [palette] and [style].
-  const LumenThemeExt({required this.palette, this.style = LumenStyle.neon});
-
   static final LumenThemeExt _fallbackDark = LumenThemeExt(palette: LumenPalette.defaultDark());
 
   static final LumenThemeExt _fallbackLight = LumenThemeExt(palette: LumenPalette.light());
@@ -390,6 +487,13 @@ class LumenThemeExt extends ThemeExtension<LumenThemeExt> {
 
   /// Effects style (shadow, border, background…) used by widgets.
   final LumenStyle style;
+
+  /// Creates a theme extension that carries [palette] and [style].
+  ///
+  /// [palette] is required; [style] defaults to [LumenStyle.neon]. Register
+  /// the extension in [ThemeData] to provide these values to descendants
+  /// without a nearer [LumenScope].
+  const LumenThemeExt({required this.palette, this.style = LumenStyle.neon});
 
   @override
   LumenThemeExt copyWith({LumenPalette? palette, LumenStyle? style}) =>

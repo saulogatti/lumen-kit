@@ -12,6 +12,31 @@ import 'package:material_ui/material_ui.dart';
 /// [initialValue] to preserve focus/cursor between rebuilds.
 class LumenTextField extends StatefulWidget {
   /// Creates a neon text field.
+  ///
+  /// [label] is required. Without a [controller], an internal controller
+  /// starts with [initialValue], which defaults to the empty string. The
+  /// caller owns an external controller; removing it restores the previous
+  /// internal controller, or copies the last external value if none existed.
+  /// [focusNode] optionally supplies external focus control. [onChanged]
+  /// reports edits and [onSubmitted] reports keyboard submission.
+  ///
+  /// [hint], [helperText], [icon], and [suffix] add optional decoration.
+  /// [errorText] supplies an error, overridden by a non-null result from
+  /// [validator]; [autovalidateMode] controls automatic validation. All
+  /// default to `null`.
+  ///
+  /// [enabled] defaults to `true`; [readOnly] and [autofocus] default to
+  /// `false`. [obscure] defaults to `false` and forces one line when true.
+  /// [minLines] defaults to `null`, [maxLines] to 1 (or `null` for growth
+  /// as layout permits), and [maxLength] to `null` (no character limit).
+  ///
+  /// [keyboardType], [textInputAction], [inputFormatters], and [autofillHints]
+  /// are optional input settings passed to the underlying field.
+  /// [textCapitalization] defaults to [TextCapitalization.none]; [autocorrect]
+  /// and [enableSuggestions] default to `true`, matching [TextFormField]. Optional
+  /// parameters not otherwise specified default to `null`; a null
+  /// [accentColor] uses the palette's primary color. [key] identifies the
+  /// widget in the tree.
   const LumenTextField({
     required this.label,
     super.key,
@@ -26,6 +51,9 @@ class LumenTextField extends StatefulWidget {
     this.obscure = false,
     this.keyboardType,
     this.textInputAction,
+    this.textCapitalization = TextCapitalization.none,
+    this.autocorrect = true,
+    this.enableSuggestions = true,
     this.suffix,
     this.validator,
     this.onSubmitted,
@@ -82,6 +110,24 @@ class LumenTextField extends StatefulWidget {
 
   /// Keyboard confirmation button action (next, finish…).
   final TextInputAction? textInputAction;
+
+  /// How the keyboard capitalizes typed text.
+  ///
+  /// Use [TextCapitalization.words] for names and
+  /// [TextCapitalization.characters] for codes. Default:
+  /// [TextCapitalization.none].
+  final TextCapitalization textCapitalization;
+
+  /// Whether the keyboard autocorrects typed text.
+  ///
+  /// Set to `false` for codes, e-mail addresses, and logins. Default: `true`.
+  final bool autocorrect;
+
+  /// Whether the keyboard shows input suggestions.
+  ///
+  /// Set to `false` with [autocorrect] for codes, e-mail addresses, and
+  /// logins. Default: `true`.
+  final bool enableSuggestions;
 
   /// Optional widget displayed at the end of the field.
   final Widget? suffix;
@@ -152,6 +198,9 @@ class _LumenTextFieldState extends State<LumenTextField> {
       obscureText: widget.obscure,
       keyboardType: widget.keyboardType,
       textInputAction: widget.textInputAction,
+      textCapitalization: widget.textCapitalization,
+      autocorrect: widget.autocorrect,
+      enableSuggestions: widget.enableSuggestions,
       enabled: widget.enabled,
       readOnly: widget.readOnly,
       autofocus: widget.autofocus,
