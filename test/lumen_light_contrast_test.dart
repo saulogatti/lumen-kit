@@ -29,6 +29,11 @@ final Map<String, LumenPalette> _dark = <String, LumenPalette>{
   'defaultDark()': LumenPalette.defaultDark(),
   for (final MapEntry(:key, :value) in _seeds.entries)
     '$key escuro': LumenPalette.fromSeed(primary: value),
+  // The middle of this gradient is darker than both ends.
+  'vermelho e verde': LumenPalette.fromSeed(
+    primary: const Color(0xFFFF0000),
+    secondary: const Color(0xFF009900),
+  ),
 };
 
 /// Contrast of [color] painted over an opaque [background].
@@ -46,9 +51,15 @@ BoxDecoration _decorationIn(WidgetTester tester, Finder widget) =>
             .decoration!
         as BoxDecoration;
 
-double _worst(Color foreground, BoxDecoration fill) => fill.gradient!.colors
-    .map((stop) => _contrast(foreground, stop))
-    .reduce((a, b) => a < b ? a : b);
+/// Lowest contrast along the whole gradient, not only on its two stops.
+double _worst(Color foreground, BoxDecoration fill) {
+  final colors = fill.gradient!.colors;
+  expect(colors, hasLength(2));
+  return <double>[
+    for (var i = 0; i <= 50; i++)
+      _contrast(foreground, Color.lerp(colors.first, colors.last, i / 50)!),
+  ].reduce((a, b) => a < b ? a : b);
+}
 
 void main() {
   for (final MapEntry(key: styleName, value: style) in _styles.entries) {

@@ -82,7 +82,7 @@ const double _textContrast = 4.5;
 
 /// Resolves [gradient] with [style] and picks a text color readable on it.
 ///
-/// When no single color reaches 4.5:1 on every stop, the stops move toward the
+/// When no single color reaches 4.5:1 along the whole gradient, the stops move toward the
 /// first one just enough for the text to be readable. A solid color always has
 /// a foreground above 4.5:1, so the search ends.
 ({Gradient fill, Color foreground}) lumenReadableFill(
@@ -117,12 +117,21 @@ const double _textContrast = 4.5;
   }
 }
 
-/// [fills] as opaque colors over [backdrop].
+/// Opaque colors painted over [backdrop] by a gradient with the stops [fills].
+///
+/// Includes colors between the stops: interpolation in sRGB can be darker than
+/// both ends, as in red to green.
 List<Color> _flatten(List<Color> fills, Color backdrop) {
   final surface = backdrop.withValues(colorSpace: ColorSpace.sRGB);
+  final stops = <Color>[for (final fill in fills) fill.withValues(colorSpace: ColorSpace.sRGB)];
+  const samples = 16;
   return <Color>[
-    for (final fill in fills)
-      Color.alphaBlend(fill.withValues(colorSpace: ColorSpace.sRGB), surface),
+    for (var i = 0; i < stops.length; i++) ...<Color>[
+      Color.alphaBlend(stops[i], surface),
+      if (i + 1 < stops.length && stops[i] != stops[i + 1])
+        for (var j = 1; j < samples; j++)
+          Color.alphaBlend(Color.lerp(stops[i], stops[i + 1], j / samples)!, surface),
+    ],
   ];
 }
 
@@ -138,7 +147,8 @@ double _minimumContrast(Color foreground, List<Color> backgrounds) {
   return minimum;
 }
 
-/// Picks the foreground with the strongest minimum contrast across the fills.
+/// Picks the foreground with the strongest minimum contrast across the fills,
+/// taken as consecutive gradient stops, including the colors between them.
 /// Prefers palette tones when they reach 4.5:1. Without a palette, compares
 /// black and white. Translucent fills are evaluated over [backdrop].
 Color lumenContrastingForeground(
