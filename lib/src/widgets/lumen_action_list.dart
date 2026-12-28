@@ -154,7 +154,8 @@ class LumenActionListItem extends StatelessWidget {
     final content = Row(
       spacing: _iconSpacing,
       children: <Widget>[
-        if (icon case final IconData icon) Icon(icon, color: p.primary, size: _iconSize),
+        if (icon case final IconData icon)
+          Icon(icon, color: lumenVisibleIcon(p.primary, p), size: _iconSize),
         Expanded(
           child: Column(
             mainAxisSize: MainAxisSize.min,

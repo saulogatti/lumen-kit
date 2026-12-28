@@ -2,6 +2,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -24,9 +25,12 @@ Color lumenForegroundOn(LumenPalette palette, Color fill) {
 /// It follows [LumenStyle.borderAll], except in styles without borders
 /// ([LumenStyle.borderScale] `0`, as in soft): there it keeps [width] and
 /// [color], so the state stays visible.
-Border lumenStateBorder(LumenStyle style, Color color, double width) => style.borderScale == 0
-    ? Border.all(color: color, width: width)
-    : style.borderAll(color: color, width: width);
+///
+/// On light palettes a pale [color] is darkened to reach 3:1.
+Border lumenStateBorder(LumenStyle style, LumenPalette palette, Color color, double width) =>
+    style.borderScale == 0
+    ? Border.all(color: lumenVisibleBorder(color, palette), width: width)
+    : lumenAccentBorder(color, style: style, palette: palette, width: width);
 
 /// Whether [key] is Enter on the main keyboard or the numeric keypad.
 bool isLumenEnterKey(LogicalKeyboardKey key) =>
@@ -92,6 +96,7 @@ class _LumenPickerFocusFrameState extends State<LumenPickerFocusFrame> {
           // Transparent while unfocused, so the content keeps its size.
           border: lumenStateBorder(
             style,
+            LumenThemeExt.of(context).palette,
             outlined ? widget.color : widget.color.withValues(alpha: 0),
             2,
           ),

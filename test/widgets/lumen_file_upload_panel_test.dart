@@ -187,11 +187,9 @@ void main() {
     );
 
     final over = frame(tester);
-    final expected = LumenStyle.flat.borderAll(
-      color: palette.primary.withValues(alpha: 0.9),
-      width: 1.6,
-    );
-    expect(over.border, expected);
+    final side = (over.border! as Border).top;
+    expect(side.width, LumenStyle.flat.borderAll(width: 1.6).top.width);
+    expect(side.color, sameHueAs(palette.primary));
     expect(
       over.boxShadow,
       LumenStyle.flat.shadows(<BoxShadow>[

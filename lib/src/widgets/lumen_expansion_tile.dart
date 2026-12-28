@@ -1,4 +1,5 @@
 import 'package:lumen_kit/src/foundation/lumen_tokens.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -99,9 +100,9 @@ class _LumenExpansionTileState extends State<LumenExpansionTile>
       decoration: BoxDecoration(
         borderRadius: style.radius(14),
         color: p.surface.withValues(alpha: style.surfaceAlpha(0.55)),
-        border: style.borderAll(
-          color: _expanded ? accent.withValues(alpha: 0.6) : p.surfaceOutline.outlineAlpha(0.45),
-        ),
+        border: _expanded
+            ? lumenAccentBorder(accent.withValues(alpha: 0.6), style: style, palette: p, width: 1)
+            : style.borderAll(color: p.surfaceOutline.outlineAlpha(0.45)),
         boxShadow: style.shadows(
           _expanded
               ? <BoxShadow>[
@@ -146,7 +147,7 @@ class _LumenExpansionTileState extends State<LumenExpansionTile>
                     ),
                     RotationTransition(
                       turns: _turns,
-                      child: Icon(Icons.expand_more_rounded, color: accent),
+                      child: Icon(Icons.expand_more_rounded, color: lumenVisibleIcon(accent, p)),
                     ),
                   ],
                 ),

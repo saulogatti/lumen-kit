@@ -11,6 +11,7 @@ import 'package:flutter/services.dart'
 import 'package:lumen_kit/src/foundation/lumen_decorations.dart';
 import 'package:lumen_kit/src/foundation/lumen_pressable.dart';
 import 'package:lumen_kit/src/foundation/lumen_tokens.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:lumen_kit/src/widgets/lumen_button.dart';
@@ -263,7 +264,7 @@ class LumenColorField extends StatelessWidget {
           label: label,
           hint: hint,
           prefixIcon: color == null
-              ? Icon(Icons.palette_outlined, color: accent)
+              ? Icon(Icons.palette_outlined, color: lumenVisibleIcon(accent, p))
               : Center(
                   widthFactor: 1,
                   heightFactor: 1,
@@ -518,7 +519,7 @@ class _ColorAreaState extends State<_ColorArea> {
                               colors: <Color>[Color(0x00000000), Color(0xFF000000)],
                             ),
                             border: _focused
-                                ? style.borderAll(color: p.primary, width: 2)
+                                ? lumenAccentBorder(p.primary, style: style, palette: p, width: 2)
                                 : style.borderAll(color: p.surfaceOutline),
                           ),
                         ),
@@ -740,7 +741,7 @@ class _ChannelTrackState extends State<_ChannelTrack> {
                       gradient: widget.gradient,
                       borderRadius: radius,
                       border: _focused
-                          ? style.borderAll(color: p.primary, width: 2)
+                          ? lumenAccentBorder(p.primary, style: style, palette: p, width: 2)
                           : style.borderAll(color: p.surfaceOutline),
                     ),
                     child: widget.checkered

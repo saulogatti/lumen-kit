@@ -1,4 +1,5 @@
 import 'package:lumen_kit/src/foundation/lumen_pressable.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:lumen_kit/src/widgets/lumen_avatar.dart';
@@ -112,13 +113,19 @@ class LumenAvatarGroup extends StatelessWidget {
 
     Widget? overflow;
     if (extra > 0) {
+      final tint = accent.withValues(alpha: 0.16);
       final chip = ringed(
         Container(
           alignment: Alignment.center,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: Color.alphaBlend(accent.withValues(alpha: 0.16), p.surface),
-            border: s.borderAll(color: accent.withValues(alpha: 0.6)),
+            color: Color.alphaBlend(tint, p.surface),
+            border: lumenAccentBorder(
+              accent.withValues(alpha: 0.6),
+              style: s,
+              palette: p,
+              width: 1,
+            ),
           ),
           child: FittedBox(
             child: Padding(
@@ -126,7 +133,7 @@ class LumenAvatarGroup extends StatelessWidget {
               child: Text(
                 '+$extra',
                 style: TextStyle(
-                  color: accent,
+                  color: lumenReadableAccent(accent, p, fill: tint),
                   fontWeight: FontWeight.w700,
                   fontSize: radius * 0.7,
                 ),

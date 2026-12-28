@@ -21,20 +21,35 @@ bool lumenIsLight(LumenPalette palette) => palette.surface.computeLuminance() >=
 ///
 /// Only light surfaces are corrected: pale accents disappear there, while on
 /// dark ones they already stand out. The mix keeps a tint of [color].
-Color lumenVisibleBorder(Color color, LumenPalette palette) =>
-    _visibleOnLight(color, palette, palette.surface, _controlBorderContrast);
+///
+/// Set [container] when the border only groups content and may be lighter.
+Color lumenVisibleBorder(Color color, LumenPalette palette, {bool container = false}) =>
+    _visibleOnLight(
+      color,
+      palette,
+      palette.surface,
+      container ? _containerBorderContrast : _controlBorderContrast,
+    );
 
 /// Returns [accent] when it reaches 4.5:1 as text on a light palette, or the
 /// closest mix with `textPrimary` that does. Dark palettes keep [accent].
 ///
 /// [fill] is the translucent color behind the text, painted over `surface`.
 /// Without it, the text is checked against the darker page background.
-Color lumenReadableAccent(Color accent, LumenPalette palette, {Color? fill}) => _visibleOnLight(
-  accent,
-  palette,
-  fill == null ? palette.backgroundDeep : Color.alphaBlend(fill, palette.surface),
-  _textContrast,
-);
+Color lumenReadableAccent(Color accent, LumenPalette palette, {Color? fill}) =>
+    _accentOn(accent, palette, fill, _textContrast);
+
+/// Like [lumenReadableAccent], for an icon without text, which needs 3:1.
+Color lumenVisibleIcon(Color accent, LumenPalette palette, {Color? fill}) =>
+    _accentOn(accent, palette, fill, _controlBorderContrast);
+
+Color _accentOn(Color accent, LumenPalette palette, Color? fill, double contrast) =>
+    _visibleOnLight(
+      accent,
+      palette,
+      fill == null ? palette.backgroundDeep : Color.alphaBlend(fill, palette.surface),
+      contrast,
+    );
 
 /// [LumenStyle.borderAll] for an accent border, corrected on light palettes.
 ///
@@ -50,17 +65,13 @@ Border lumenAccentBorder(
   final border = style.borderAll(color: color, width: width);
   if (style.borderScale == 0) return border;
   final painted = border.top.color;
-  final visible = _visibleOnLight(
-    painted,
-    palette,
-    palette.surface,
-    container ? _containerBorderContrast : _controlBorderContrast,
-  );
+  final visible = lumenVisibleBorder(painted, palette, container: container);
   return visible == painted ? border : Border.all(color: visible, width: border.top.width);
 }
 
 Color _visibleOnLight(Color color, LumenPalette palette, Color backdrop, double contrast) {
-  if (!lumenIsLight(palette)) return color;
+  // A fully transparent color hides something on purpose.
+  if (color.a == 0 || !lumenIsLight(palette)) return color;
 
   final surface = backdrop.withValues(alpha: 1, colorSpace: ColorSpace.sRGB);
   final background = surface.computeLuminance();

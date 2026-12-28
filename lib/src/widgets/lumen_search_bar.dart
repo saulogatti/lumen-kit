@@ -1,4 +1,5 @@
 import 'package:lumen_kit/src/foundation/lumen_decorations.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -90,7 +91,7 @@ class _LumenSearchBarState extends State<LumenSearchBar> {
         accent: accent,
         radius: 28,
         hint: widget.hint,
-        prefixIcon: Icon(Icons.search_rounded, color: accent),
+        prefixIcon: Icon(Icons.search_rounded, color: lumenVisibleIcon(accent, p)),
         suffixIcon: hasText
             ? IconButton(
                 icon: Icon(Icons.close_rounded, color: p.textMuted),

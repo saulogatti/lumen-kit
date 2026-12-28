@@ -1,4 +1,5 @@
 import 'package:lumen_kit/src/foundation/lumen_decorations.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:lumen_kit/src/widgets/lumen_button.dart';
@@ -84,7 +85,7 @@ class LumenBanner extends StatelessWidget {
       child: Row(
         spacing: 8,
         children: <Widget>[
-          Icon(icon ?? tone.icon, size: 20, color: color),
+          Icon(icon ?? tone.icon, size: 20, color: lumenVisibleIcon(color, p)),
           Expanded(
             child: Text(
               message,

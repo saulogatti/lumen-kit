@@ -1,4 +1,5 @@
 import 'package:lumen_kit/src/foundation/lumen_decorations.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:lumen_kit/src/widgets/lumen_status_chip.dart';
@@ -42,7 +43,7 @@ ScaffoldFeatureController<SnackBar, SnackBarClosedReason> showLumenSnackBar({
         child: Row(
           spacing: 12,
           children: <Widget>[
-            Icon(icon ?? tone.icon, color: accent, size: 20),
+            Icon(icon ?? tone.icon, color: lumenVisibleIcon(accent, p), size: 20),
             Expanded(
               child: Text(
                 message,
@@ -56,7 +57,7 @@ ScaffoldFeatureController<SnackBar, SnackBarClosedReason> showLumenSnackBar({
                   messenger.hideCurrentSnackBar(reason: SnackBarClosedReason.action);
                   action.onPressed();
                 },
-                style: TextButton.styleFrom(foregroundColor: accent),
+                style: TextButton.styleFrom(foregroundColor: lumenReadableAccent(accent, p)),
                 child: Text(action.label),
               ),
           ],
