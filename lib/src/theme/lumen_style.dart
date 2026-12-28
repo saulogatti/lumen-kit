@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 
 import 'package:lumen_kit/components.dart' show LumenAnimatedGridBackground;
@@ -234,11 +235,24 @@ class LumenStyle {
   BorderRadius radius(double r) => BorderRadius.circular(r * radiusScale);
 
   /// Uniform border with style-adjusted thickness and opacity.
-  Border borderAll({Color color = const Color(0xFF000000), double width = 1}) {
+  ///
+  /// [borderOpacity] does not dim [color] below [minOpacity]. A [color] that is
+  /// already more translucent than [minOpacity] is not made more opaque by it.
+  /// Use it for controls identified only by their outline.
+  Border borderAll({
+    Color color = const Color(0xFF000000),
+    double width = 1,
+    double minOpacity = 0,
+  }) {
     if (borderScale == 0) {
       return const Border();
     }
-    return Border.all(color: color.scaleAlpha(borderOpacity), width: width * borderScale);
+    final scaled = color.scaleAlpha(borderOpacity);
+    final floor = math.min(minOpacity, color.a);
+    return Border.all(
+      color: scaled.a < floor ? color.withValues(alpha: floor) : scaled,
+      width: width * borderScale,
+    );
   }
 
   /// Wraps a surface with background blur when [blurSigma] > 0.

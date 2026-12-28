@@ -1,5 +1,6 @@
 import 'package:lumen_kit/src/foundation/lumen_decorations.dart';
 import 'package:lumen_kit/src/foundation/lumen_pressable.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -166,7 +167,12 @@ class LumenPanel extends StatelessWidget {
             ),
             border: gradientBorder
                 ? null
-                : style.borderAll(color: accent.withValues(alpha: 0.35), width: 1.2),
+                : lumenAccentBorder(
+                    accent.withValues(alpha: 0.35),
+                    style: style,
+                    palette: p,
+                    container: true,
+                  ),
           ),
           child: content,
         ),

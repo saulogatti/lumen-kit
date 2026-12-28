@@ -4,6 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lumen_kit/components.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'widgets/_harness.dart';
+
 class AppTheme {
   static ThemeData get light =>
       ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo));
@@ -33,7 +35,7 @@ void main() {
 
     expect(tester.takeException(), isNull);
     final chip = tester.widget<Text>(find.text('info'));
-    expect(chip.style?.color, LumenPalette.light().primary);
+    expect(chip.style?.color, sameHueAs(LumenPalette.light().primary));
     // O tema do app continua intacto.
     final BuildContext ctx = tester.element(find.text('card'));
     expect(Theme.of(ctx).extension<LumenThemeExt>(), isNull);
@@ -61,7 +63,10 @@ void main() {
     );
 
     expect(tester.widget<Text>(find.text('dentro')).style?.color, teal);
-    expect(tester.widget<Text>(find.text('fora')).style?.color, LumenPalette.light().primary);
+    expect(
+      tester.widget<Text>(find.text('fora')).style?.color,
+      sameHueAs(LumenPalette.light().primary),
+    );
     expect(LumenStyle.of(tester.element(find.text('dentro'))), same(LumenStyle.flat));
   });
 }

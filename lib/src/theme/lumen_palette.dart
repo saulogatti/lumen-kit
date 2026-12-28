@@ -150,9 +150,9 @@ class LumenPalette {
   /// ```
   ///
   /// [success], [warning], and [danger] override the kit's semantic colors when
-  /// set. Omitted values stay [AppColors.success] and [AppColors.warning], and
-  /// [danger] defaults to [AppColors.danger] in dark mode and
-  /// [AppColors.dangerLight] in light mode.
+  /// set. Omitted values are [AppColors.success], [AppColors.warning], and
+  /// [AppColors.danger] in dark mode, and [AppColors.successLight],
+  /// [AppColors.warningLight], and [AppColors.dangerLight] in light mode.
   ///
   /// A custom [danger] becomes 20% more saturated only when both of these
   /// hold: its hue is less than 30 degrees from [primary] on the shorter arc, and
@@ -172,9 +172,9 @@ class LumenPalette {
         ? HSLColor.fromColor(secondary)
         : p.withLightness(p.lightness * 0.8);
     final sec = s.toColor();
-    final successResult = success ?? AppColors.success;
-    final warningResult = warning ?? AppColors.warning;
     final dark = brightness == Brightness.dark;
+    final successResult = success ?? (dark ? AppColors.success : AppColors.successLight);
+    final warningResult = warning ?? (dark ? AppColors.warning : AppColors.warningLight);
     final dangerResult = danger ?? (dark ? AppColors.danger : AppColors.dangerLight);
     // Dull danger sitting on the primary hue is hard to tell apart from it.
     // Measure the shorter arc so hues across 0° still count as nearby, and
@@ -231,8 +231,8 @@ class LumenPalette {
   /// with the kit's default accents and accent gradient. Its background
   /// gradient is derived from the light background tones.
   ///
-  /// Uses [AppColors.dangerLight] for [danger], which keeps AA contrast on the
-  /// light surfaces.
+  /// Uses [AppColors.successLight], [AppColors.warningLight], and
+  /// [AppColors.dangerLight], which keep AA contrast on the light surfaces.
   factory LumenPalette.light() => const LumenPalette(
     backgroundDeep: Color(0xFFF5F5F5),
     backgroundMid: Color(0xFFFFFFFF),
@@ -246,8 +246,8 @@ class LumenPalette {
     textPrimary: Color(0xFF0D0D0D),
     textSecondary: Color(0xFF424242),
     textMuted: Color(0xFF858585),
-    success: AppColors.success,
-    warning: AppColors.warning,
+    success: AppColors.successLight,
+    warning: AppColors.warningLight,
     danger: AppColors.dangerLight,
     accentGradient: AppColors.accentGradient,
   );
@@ -528,22 +528,31 @@ class LumenThemeExt extends ThemeExtension<LumenThemeExt> {
 
 /// Adjusts opacity for Lumen palette colors.
 ///
-/// Use [scaleAlpha] to multiply the current alpha and [outlineAlpha] to
-/// preserve faint neutral outlines.
+/// Use [scaleAlpha] to multiply the current alpha, [outlineAlpha] for outlines,
+/// and [trackAlpha] for the empty part of a bar.
 extension LumenOutlineColor on Color {
   /// Applies [alpha] while preserving faint neutral outlines.
   ///
   /// For saturation below `0.15` and existing alpha below `0.35`, multiplies
-  /// the existing alpha by `alpha / 0.2` and caps it at `0.28`. Other colors
+  /// the existing alpha by `alpha / 0.12` and caps it at `0.5`. Other colors
   /// use the requested alpha directly.
   Color outlineAlpha(double alpha) {
-    final faintNeutral = HSLColor.fromColor(this).saturation < 0.15 && a < 0.35;
-    if (!faintNeutral) {
+    if (!_isFaintNeutral) {
       return withValues(alpha: alpha);
     }
-    // Cap below 1: in light mode, `0.9` must not become black at 36% opacity.
-    return withValues(alpha: (a * (alpha / 0.2)).clamp(0.0, 0.28));
+    // Black at 50% is about 4:1 on a light surface: enough to identify a
+    // control (3:1) without becoming a solid black border.
+    return withValues(alpha: (a * (alpha / 0.12)).clamp(0.0, 0.5));
   }
+
+  /// Applies [alpha] to the pending part of a slider, progress bar, or stepper.
+  ///
+  /// Works like [outlineAlpha], but keeps faint neutral colors lighter: at the
+  /// strength of an outline, a pending part looks filled in light mode.
+  Color trackAlpha(double alpha) =>
+      withValues(alpha: _isFaintNeutral ? (a * (alpha / 0.2)).clamp(0.0, 0.28) : alpha);
+
+  bool get _isFaintNeutral => HSLColor.fromColor(this).saturation < 0.15 && a < 0.35;
 
   /// Multiplies the current alpha by [factor], limited to `0`–`1`.
   /// Use on tokens that are already translucent (`textMuted`, `textSecondary`,

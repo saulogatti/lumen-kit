@@ -134,8 +134,8 @@ void main() {
         brightness: Brightness.light,
       );
       expect(p2.danger, AppColors.dangerLight);
-      expect(p2.success, AppColors.success);
-      expect(p2.warning, AppColors.warning);
+      expect(p2.success, AppColors.successLight);
+      expect(p2.warning, AppColors.warningLight);
     });
 
     test('default light danger reaches AA contrast on the light surface', () {

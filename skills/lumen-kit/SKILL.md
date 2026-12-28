@@ -125,7 +125,7 @@ from `flutter/material.dart` need the same `material_ui` import as step 3.
    pump, and complete the interaction before awaiting the result.
 3. Run the app in both brightnesses if it has a light mode. Outline colors
 in the kit go through `Color.outlineAlpha`, which keeps the light
-`surfaceOutline` from turning into a near-opaque black border. Tokens that
+`surfaceOutline` visible without turning into a near-opaque black border. Tokens that
 already carry alpha (`textMuted`, `surfaceHighlight`) use `scaleAlpha`,
 which multiplies instead of replacing it.
 4. Summarize the import, theme integration, and widgets migrated. Identify

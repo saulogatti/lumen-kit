@@ -257,7 +257,7 @@ void main() {
     });
 
     testWidgets('sólido com tom claro usa o texto escuro da paleta', (tester) async {
-      final palette = LumenPalette.light();
+      final palette = LumenPalette.light().copyWith(warning: const Color(0xFFFFC857));
       await pumpBare(
         tester,
         _scoped(

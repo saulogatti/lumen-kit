@@ -1,3 +1,4 @@
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -107,6 +108,11 @@ abstract final class LumenDecorations {
   );
 
   /// Text field decoration (text field, search, dropdown, date).
+  ///
+  /// By default the resting border is [accent] at 35% opacity. On light
+  /// surfaces, the resting and focused borders are darkened when needed to
+  /// reach 3:1 contrast. Set [enabledBorderAlpha] to use [accent] at exactly
+  /// that opacity at rest, without the correction.
   static InputDecoration input(
     LumenPalette p,
     LumenStyle s, {
@@ -120,7 +126,7 @@ abstract final class LumenDecorations {
     Widget? suffixIcon,
     EdgeInsetsGeometry? contentPadding,
     bool isDense = false,
-    double enabledBorderAlpha = 0.35,
+    double? enabledBorderAlpha,
   }) {
     OutlineInputBorder border(Color color, [double width = 1]) => OutlineInputBorder(
       borderRadius: s.radius(radius),
@@ -141,9 +147,14 @@ abstract final class LumenDecorations {
       labelStyle: TextStyle(color: p.textMuted),
       hintStyle: TextStyle(color: p.textMuted),
       helperStyle: TextStyle(color: p.textMuted),
-      enabledBorder: border(accent.withValues(alpha: enabledBorderAlpha)),
+      enabledBorder: border(
+        enabledBorderAlpha == null
+            ? lumenVisibleBorder(accent.withValues(alpha: 0.35), p)
+            : accent.withValues(alpha: enabledBorderAlpha),
+      ),
       disabledBorder: border(p.surfaceOutline.outlineAlpha(0.5)),
-      focusedBorder: border(accent, 1.4),
+      // Without the correction, a pale accent would make the border fade on focus.
+      focusedBorder: border(lumenVisibleBorder(accent, p), 1.4),
       errorBorder: border(p.danger),
       focusedErrorBorder: border(p.danger, 1.4),
     );

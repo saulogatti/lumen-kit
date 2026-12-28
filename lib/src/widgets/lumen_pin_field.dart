@@ -243,6 +243,7 @@ class _PinCell extends StatelessWidget {
           border: style.borderAll(
             color: active ? accent : palette.surfaceOutline.outlineAlpha(0.7),
             width: active ? 1.4 : 1,
+            minOpacity: kLumenControlBorderOpacity,
           ),
         ),
         child: Center(

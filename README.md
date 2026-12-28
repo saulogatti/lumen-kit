@@ -229,9 +229,10 @@ MaterialApp(theme: AppTheme.fromPalette(palette), home: ...);
 
 ### Semantic colors
 
-`success` and `warning` use the `AppColors` defaults. `danger` uses
-`AppColors.danger` in dark palettes and the darker `AppColors.dangerLight` in
-light ones, which keeps AA contrast (4.5:1) on light surfaces. Pass your own
+`success`, `warning`, and `danger` use the `AppColors` defaults of the same
+name in dark palettes. Light palettes use the darker `AppColors.successLight`,
+`AppColors.warningLight`, and `AppColors.dangerLight`, which keep AA contrast
+(4.5:1) on light surfaces. Pass your own
 colors to `AppTheme.fromSeed` or `LumenPalette.fromSeed`, for example the
 Material error color, which already follows brightness:
 

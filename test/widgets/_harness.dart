@@ -16,6 +16,14 @@ Widget bareApp(Widget child, {bool reduceMotion = false}) => MaterialApp(
   home: Scaffold(body: Center(child: child)),
 );
 
+/// Matches a color with the hue of [color]. Light palettes darken pale accents
+/// to keep them readable, but the hue still identifies the token used.
+Matcher sameHueAs(Color color) => isA<Color>().having(
+  (c) => HSLColor.fromColor(c).hue,
+  'hue',
+  closeTo(HSLColor.fromColor(color).hue, 1),
+);
+
 /// Bombeia [widget] num [bareApp] e garante que nada explodiu.
 Future<void> pumpBare(WidgetTester tester, Widget widget, {bool reduceMotion = false}) async {
   await tester.pumpWidget(bareApp(widget, reduceMotion: reduceMotion));

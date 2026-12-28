@@ -1,5 +1,6 @@
 import 'package:lumen_kit/src/foundation/lumen_decorations.dart';
 import 'package:lumen_kit/src/foundation/lumen_tokens.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -63,7 +64,15 @@ class _IconBadge extends StatelessWidget {
       width: 56,
       height: 56,
       decoration: LumenDecorations.iconBox(style, accent: accent, radius: 14),
-      child: Icon(icon, color: accent, size: 28),
+      child: Icon(
+        icon,
+        color: lumenReadableAccent(
+          accent,
+          LumenThemeExt.of(context).palette,
+          fill: accent.withValues(alpha: 0.12),
+        ),
+        size: 28,
+      ),
     );
   }
 }
@@ -77,6 +86,8 @@ class _LumenNavigationCardState extends State<LumenNavigationCard> {
     final accent = widget.accent;
     final p = LumenThemeExt.of(context).palette;
     final style = LumenStyle.of(context);
+
+    final action = lumenReadableAccent(accent, p);
 
     // Hover and keyboard focus raise the card in the same way.
     void highlight({required bool on}) {
@@ -118,9 +129,12 @@ class _LumenNavigationCardState extends State<LumenNavigationCard> {
                   p.backgroundMid.withValues(alpha: style.surfaceAlpha(0.85)),
                 ),
               ),
-              border: style.borderAll(
-                color: accent.withValues(alpha: _hovering ? 0.7 : 0.35),
-                width: 1.2,
+              border: lumenAccentBorder(
+                accent.withValues(alpha: _hovering ? 0.7 : 0.35),
+                style: style,
+                palette: p,
+                // Hover raises the target, so the change stays visible.
+                container: !_hovering,
               ),
             ),
             child: Column(
@@ -141,8 +155,8 @@ class _LumenNavigationCardState extends State<LumenNavigationCard> {
                 Row(
                   spacing: 8,
                   children: <Widget>[
-                    Text(widget.actionLabel, style: text.labelLarge?.copyWith(color: accent)),
-                    Icon(Icons.arrow_forward_rounded, size: 16, color: accent),
+                    Text(widget.actionLabel, style: text.labelLarge?.copyWith(color: action)),
+                    Icon(Icons.arrow_forward_rounded, size: 16, color: action),
                   ],
                 ),
               ],
@@ -162,15 +176,24 @@ class _Tag extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = LumenThemeExt.of(context).palette;
     final style = LumenStyle.of(context);
+    final tint = accent.withValues(alpha: 0.12);
+    final fg = lumenReadableAccent(accent, p, fill: tint);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
       decoration: BoxDecoration(
-        color: accent.withValues(alpha: 0.12),
+        color: tint,
         borderRadius: style.radius(999),
-        border: style.borderAll(color: accent.withValues(alpha: 0.4)),
+        border: lumenAccentBorder(
+          accent.withValues(alpha: 0.4),
+          style: style,
+          palette: p,
+          width: 1,
+          container: true,
+        ),
       ),
-      child: Text(label, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: accent)),
+      child: Text(label, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: fg)),
     );
   }
 }
