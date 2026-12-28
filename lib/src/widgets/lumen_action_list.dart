@@ -1,3 +1,4 @@
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/widgets/lumen_card.dart';
 import 'package:lumen_kit/src/widgets/lumen_icon_button.dart';
@@ -179,7 +180,8 @@ class LumenActionListItem extends StatelessWidget {
       child: LumenCard(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
         borderRadius: 14,
-        borderOpacity: 0.2,
+        // On light palettes, 20% of a pale accent is invisible.
+        borderOpacity: lumenIsLight(p) ? null : 0.2,
         child: actions.isEmpty
             ? content
             : LayoutBuilder(

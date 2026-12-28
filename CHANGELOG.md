@@ -1,5 +1,43 @@
 # Changelog
 
+## Unreleased
+
+- **Visible change in light mode:** neutral outlines are darker. Unselected
+  `LumenCheckbox`, `LumenRadio`, `LumenSwitch`, and empty `LumenPinField` cells
+  reach 3:1 contrast, including in `LumenStyle.flat`. List tiles, tables,
+  and other containers that use `outlineAlpha` are also easier to see.
+  `outlineAlpha` now caps faint neutral colors at 50% instead of 28%.
+  ([#67](https://github.com/saulogatti/lumen-kit/issues/67))
+- **Visible change in light mode:** resting and focused field borders are
+  darkened when the accent does not reach 3:1 on the surface.
+  `enabledBorderAlpha` in `LumenDecorations.input` is now nullable. An explicit
+  value is used as given. `LumenSearchBar` now uses the same resting border as
+  the other fields.
+  ([#67](https://github.com/saulogatti/lumen-kit/issues/67))
+- **Visible change in light mode:** `LumenPalette.light()` and light `fromSeed`
+  palettes default to the darker `AppColors.successLight` and
+  `AppColors.warningLight`, which reach 4.5:1. This also darkens the default
+  `LumenRating` stars. Dark defaults and custom colors are unchanged.
+  ([#67](https://github.com/saulogatti/lumen-kit/issues/67))
+- **Visible change in light mode:** pale accents are darkened where they were
+  hard to see, keeping their hue. Text and icons of outline and ghost
+  `LumenButton` and `LumenIconButton`, selected `LumenChip`, `LumenStatusChip`,
+  `LumenTag`, and `LumenNavigationCard` reach 4.5:1. Borders reach 3:1 on
+  buttons, chips, and `LumenQuantityStepper`, and 2:1 on status chips, tags,
+  `LumenCard`, `LumenPanel`, `LumenNavigationCard`, and `LumenActionList`.
+  This includes an `accentColor` set by the app. `LumenCard.borderOpacity` is
+  now nullable. An explicit value is used as given.
+  ([#67](https://github.com/saulogatti/lumen-kit/issues/67))
+- Fixed the mark in `LumenCheckbox` and the active text and icons in
+  `LumenSegmentedControl` and `LumenStepper`, which ignored the accent fill in
+  light and dark mode. When no text color is readable across the whole
+  gradient, the segment and the step soften the gradient.
+  ([#67](https://github.com/saulogatti/lumen-kit/issues/67))
+- Added `minOpacity` to `LumenStyle.borderAll`, `kLumenControlBorderOpacity`, and
+  `Color.trackAlpha`, which keeps slider and progress tracks and stepper
+  connectors as light as before.
+  ([#67](https://github.com/saulogatti/lumen-kit/issues/67))
+
 ## 1.7.0
 
 - Added `LumenGrid`, a scrollable grid that builds cells on demand. Use a

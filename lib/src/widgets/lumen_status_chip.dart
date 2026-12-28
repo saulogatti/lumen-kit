@@ -1,3 +1,4 @@
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -63,27 +64,36 @@ class LumenStatusChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final style = LumenStyle.of(context);
-    final c = tone.colorOf(LumenThemeExt.of(context).palette);
+    final p = LumenThemeExt.of(context).palette;
+    final c = tone.colorOf(p);
+    final tint = c.withValues(alpha: 0.12);
+    final fg = lumenReadableAccent(c, p, fill: tint);
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
       decoration: BoxDecoration(
-        color: c.withValues(alpha: 0.12),
+        color: tint,
         borderRadius: style.radius(999),
-        border: style.borderAll(color: c.withValues(alpha: 0.5)),
+        border: lumenAccentBorder(
+          c.withValues(alpha: 0.5),
+          style: style,
+          palette: p,
+          width: 1,
+          container: true,
+        ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         spacing: icon == null ? 8 : 6,
         children: <Widget>[
           if (icon != null)
-            Icon(icon, size: 14, color: c)
+            Icon(icon, size: 14, color: fg)
           else
             Container(
               width: 8,
               height: 8,
-              decoration: BoxDecoration(color: c, shape: BoxShape.circle),
+              decoration: BoxDecoration(color: fg, shape: BoxShape.circle),
             ),
-          Text(label, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: c)),
+          Text(label, style: Theme.of(context).textTheme.labelLarge?.copyWith(color: fg)),
         ],
       ),
     );

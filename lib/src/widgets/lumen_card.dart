@@ -1,5 +1,6 @@
 import 'package:lumen_kit/src/foundation/lumen_decorations.dart';
 import 'package:lumen_kit/src/foundation/lumen_pressable.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,7 +18,7 @@ class LumenCard extends StatelessWidget {
   /// sides, and [borderRadius] defaults to 20 logical pixels.
   ///
   /// [onTap] makes the card interactive; without it, the card is not tappable.
-  /// [borderOpacity] defaults to 0.35, and [glow] defaults to false. The
+  /// [borderOpacity] defaults to 0.35, adjusted on light palettes, and [glow] defaults to false. The
   /// current Lumen style controls how the border, corners, and glow are drawn.
   ///
   /// ```dart
@@ -34,7 +35,7 @@ class LumenCard extends StatelessWidget {
     this.padding = const EdgeInsets.all(20),
     this.borderRadius = 20,
     this.onTap,
-    this.borderOpacity = 0.35,
+    this.borderOpacity,
     this.glow = false,
   });
 
@@ -57,7 +58,10 @@ class LumenCard extends StatelessWidget {
   final VoidCallback? onTap;
 
   /// Highlight border opacity.
-  final double borderOpacity;
+  ///
+  /// Default: 0.35, darkened on light palettes when the border would be too
+  /// faint. A value set here is used as given.
+  final double? borderOpacity;
 
   /// Whether to add a slight glow around the card.
   final bool glow;
@@ -81,7 +85,18 @@ class LumenCard extends StatelessWidget {
               p.backgroundMid.withValues(alpha: style.surfaceAlpha(0.85)),
             ),
           ),
-          border: style.borderAll(color: a.withValues(alpha: borderOpacity), width: 1.2),
+          border: switch (borderOpacity) {
+            final double opacity => style.borderAll(
+              color: a.withValues(alpha: opacity),
+              width: 1.2,
+            ),
+            null => lumenAccentBorder(
+              a.withValues(alpha: 0.35),
+              style: style,
+              palette: p,
+              container: true,
+            ),
+          },
         ),
         child: child,
       ),

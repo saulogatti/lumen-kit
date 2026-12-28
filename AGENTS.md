@@ -121,11 +121,27 @@ registered; This is what `bareApp` tests.
 
 **Alpha in palette colors.** `Color.withValues(alpha: 0.5)` sets the color
 to 50% opacity. Use `p.surfaceOutline.outlineAlpha(x)` for outlines. For faint
-neutral colors, it multiplies the original alpha by `x / 0.2` and caps the
-result at `0.28`. Other outline colors use the requested alpha directly.
+neutral colors, it multiplies the original alpha by `x / 0.12` and caps the
+result at `0.5`: visible, but not solid black. Other outline colors use the
+requested alpha directly. Empty slider and progress tracks and pending
+stepper connectors use `trackAlpha`, which stays lighter so they do not look
+filled.
+For a control identified only by its outline (checkbox, radio, switch), also
+pass `minOpacity: kLumenControlBorderOpacity` to `s.borderAll`, so styles that
+dim borders keep it at 3:1 in light mode.
 Use `c.scaleAlpha(x)` to multiply the alpha of translucent tokens such as
 `textMuted`, `textSecondary`, and `surfaceHighlight`. Use `withValues` when
 setting an absolute alpha on an opaque accent.
+
+**Accent as text or border.** Pale accents disappear on light surfaces. Use
+`lumenReadableAccent` for text and icons (pass `fill` when they sit on a tint)
+and `lumenAccentBorder` for borders, with `container: true` when the border
+only groups content. Both keep the accent unchanged on dark palettes.
+
+**Text and icons over an accent.** Never assume `textPrimary` is readable on
+an accent fill. Use `lumenContrastingForeground` with the colors returned by
+`s.fill`, or `lumenReadableFill` when text sits on a gradient.
+`test/lumen_light_contrast_test.dart` checks these ratios.
 
 **Material 3 and typography.** Text uses `Theme.of(context).textTheme` with
 `copyWith(color: p.textX)`. Do not set `fontFamily`.

@@ -1,6 +1,7 @@
 import 'package:lumen_kit/src/foundation/lumen_decorations.dart';
 import 'package:lumen_kit/src/foundation/lumen_pressable.dart';
 import 'package:lumen_kit/src/foundation/lumen_tokens.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -168,7 +169,10 @@ class LumenSegmentedControl extends StatelessWidget {
         children: List<Widget>.generate(items.length, (i) {
           final selected = i == selectedIndex;
           final it = items[i];
-          final fg = selected ? p.textPrimary : p.textMuted;
+          final active = selected
+              ? lumenReadableFill(LumenDecorations.accent(p, accent), style: style, palette: p)
+              : null;
+          final fg = active?.foreground ?? p.textMuted;
           return Expanded(
             child: LumenPressable(
               onTap: () => onChanged(i),
@@ -179,7 +183,7 @@ class LumenSegmentedControl extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 decoration: BoxDecoration(
                   borderRadius: style.radius(24),
-                  gradient: style.fill(selected ? LumenDecorations.accent(p, accent) : null),
+                  gradient: active?.fill,
                   boxShadow: style.shadows(
                     selected
                         ? <BoxShadow>[

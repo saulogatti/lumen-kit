@@ -1,5 +1,6 @@
 import 'package:lumen_kit/src/foundation/lumen_pressable.dart';
 import 'package:lumen_kit/src/foundation/lumen_tokens.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -57,7 +58,8 @@ class LumenChip extends StatelessWidget {
     final s = LumenStyle.of(context);
     final accent = accentColor ?? p.primary;
     final radius = s.radius(20);
-    final fg = selected ? accent : p.textSecondary;
+    final tint = accent.withValues(alpha: 0.16);
+    final fg = selected ? lumenReadableAccent(accent, p, fill: tint) : p.textSecondary;
     final leading = selected && showCheckmark ? Icons.check_rounded : icon;
 
     return LumenPressable(
@@ -70,12 +72,11 @@ class LumenChip extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
         decoration: BoxDecoration(
           borderRadius: radius,
-          color: selected
-              ? accent.withValues(alpha: 0.16)
-              : p.surface.withValues(alpha: s.surfaceAlpha(0.5)),
-          border: s.borderAll(
-            color: selected ? accent.withValues(alpha: 0.8) : accent.withValues(alpha: 0.35),
-            width: 1.2,
+          color: selected ? tint : p.surface.withValues(alpha: s.surfaceAlpha(0.5)),
+          border: lumenAccentBorder(
+            accent.withValues(alpha: selected ? 0.8 : 0.35),
+            style: s,
+            palette: p,
           ),
           boxShadow: s.shadows(
             selected

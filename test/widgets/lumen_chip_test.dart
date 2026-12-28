@@ -114,7 +114,10 @@ void main() {
         hasTapAction: true,
       ),
     );
-    expect(tester.widget<Text>(find.text('Promoção')).style?.color, LumenPalette.light().primary);
+    expect(
+      tester.widget<Text>(find.text('Promoção')).style?.color,
+      sameHueAs(LumenPalette.light().primary),
+    );
     handle.dispose();
   });
 }

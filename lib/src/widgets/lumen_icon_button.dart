@@ -111,6 +111,9 @@ class LumenIconButton extends StatelessWidget {
   /// Outline and ghost buttons default to the primary palette color. Solid
   /// buttons default to the secondary shadow color and take their fill from
   /// the palette's accent gradient and the active style.
+  ///
+  /// On light palettes, outline and ghost colors are darkened when needed to
+  /// stay readable.
   final Color? accentColor;
 
   /// Size of the total area (width = height).
@@ -141,7 +144,7 @@ class LumenIconButton extends StatelessWidget {
         ? style.fill(palette.accentGradient)
         : null;
     final fg = fill == null
-        ? accent
+        ? lumenReadableAccent(accent, palette)
         : lumenContrastingForeground(fill.colors, backdrop: palette.surface, palette: palette);
 
     final Widget content = Center(
@@ -181,7 +184,7 @@ class LumenIconButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: palette.surface.withValues(alpha: style.surfaceAlpha(0.35)),
           borderRadius: radius,
-          border: style.borderAll(color: accent.withValues(alpha: 0.85), width: 1.2),
+          border: lumenAccentBorder(accent.withValues(alpha: 0.85), style: style, palette: palette),
           boxShadow: style.shadows(
             enabled
                 ? <BoxShadow>[

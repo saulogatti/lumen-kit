@@ -63,6 +63,7 @@ class LumenRadio<T> extends StatelessWidget {
         border: style.borderAll(
           color: selected ? accent : p.surfaceOutline.outlineAlpha(0.9),
           width: 1.4,
+          minOpacity: kLumenControlBorderOpacity,
         ),
         boxShadow: style.shadows(
           selected

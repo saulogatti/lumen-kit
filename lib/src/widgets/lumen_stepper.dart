@@ -1,6 +1,7 @@
 import 'package:lumen_kit/src/foundation/lumen_decorations.dart';
 import 'package:lumen_kit/src/foundation/lumen_pressable.dart';
 import 'package:lumen_kit/src/foundation/lumen_tokens.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -180,8 +181,8 @@ class LumenStepper extends StatelessWidget {
                               colors: i < currentStep
                                   ? <Color>[accent, p.secondary]
                                   : <Color>[
-                                      p.surfaceOutline.outlineAlpha(0.7),
-                                      p.surfaceOutline.outlineAlpha(0.4),
+                                      p.surfaceOutline.trackAlpha(0.7),
+                                      p.surfaceOutline.trackAlpha(0.4),
                                     ],
                             ),
                           ),
@@ -250,6 +251,14 @@ class _StepCircle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final style = LumenStyle.of(context);
+    final filled = active
+        ? lumenReadableFill(
+            LumenDecorations.accent(palette, accent),
+            style: style,
+            palette: palette,
+          )
+        : null;
+    final fg = filled?.foreground ?? palette.textMuted;
     return AnimatedContainer(
       duration: LumenMotion.duration(context, kLumenMediumDuration),
       width: 30,
@@ -257,7 +266,7 @@ class _StepCircle extends StatelessWidget {
       alignment: Alignment.center,
       decoration: BoxDecoration(
         shape: BoxShape.circle,
-        gradient: style.fill(active ? LumenDecorations.accent(palette, accent) : null),
+        gradient: filled?.fill,
         color: active ? null : palette.surface.withValues(alpha: style.surfaceAlpha(0.7)),
         border: style.borderAll(
           color: active ? accent : palette.surfaceOutline.outlineAlpha(0.8),
@@ -276,14 +285,10 @@ class _StepCircle extends StatelessWidget {
         ),
       ),
       child: completed
-          ? Icon(Icons.check_rounded, size: 16, color: palette.textPrimary)
+          ? Icon(Icons.check_rounded, size: 16, color: fg)
           : Text(
               '${index + 1}',
-              style: TextStyle(
-                fontSize: 13,
-                fontWeight: FontWeight.w600,
-                color: active ? palette.textPrimary : palette.textMuted,
-              ),
+              style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: fg),
             ),
     );
   }
@@ -308,8 +313,8 @@ class _Connector extends StatelessWidget {
             colors: active
                 ? <Color>[accent, palette.secondary]
                 : <Color>[
-                    palette.surfaceOutline.outlineAlpha(0.6),
-                    palette.surfaceOutline.outlineAlpha(0.3),
+                    palette.surfaceOutline.trackAlpha(0.6),
+                    palette.surfaceOutline.trackAlpha(0.3),
                   ],
           ),
         ),

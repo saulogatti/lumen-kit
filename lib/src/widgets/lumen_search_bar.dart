@@ -90,7 +90,6 @@ class _LumenSearchBarState extends State<LumenSearchBar> {
         accent: accent,
         radius: 28,
         hint: widget.hint,
-        enabledBorderAlpha: 0.3,
         prefixIcon: Icon(Icons.search_rounded, color: accent),
         suffixIcon: hasText
             ? IconButton(

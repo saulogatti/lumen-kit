@@ -3,6 +3,13 @@ import 'package:material_ui/material_ui.dart';
 /// Default opacity for controls that use Lumen's disabled dimming effect.
 const double kLumenDisabledOpacity = 0.55;
 
+/// Lowest border opacity a style may apply to controls identified by their
+/// outline (checkbox, radio, switch).
+///
+/// Pass it as `minOpacity` to `LumenStyle.borderAll`. Black at this opacity
+/// has over 3:1 contrast on a light surface.
+const double kLumenControlBorderOpacity = 0.45;
+
 /// Duration of short transitions (hover, selection, toggle).
 const Duration kLumenFastDuration = Duration(milliseconds: 180);
 
