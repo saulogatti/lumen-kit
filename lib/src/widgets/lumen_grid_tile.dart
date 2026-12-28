@@ -1,5 +1,6 @@
 import 'package:lumen_kit/src/foundation/lumen_pressable.dart';
 import 'package:lumen_kit/src/foundation/lumen_tokens.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -110,9 +111,14 @@ class LumenGridTile extends StatelessWidget {
             color: selected
                 ? accent.withValues(alpha: 0.14)
                 : p.surface.withValues(alpha: style.surfaceAlpha(0.5)),
-            border: style.borderAll(
-              color: selected ? accent.withValues(alpha: 0.6) : p.surfaceOutline.outlineAlpha(0.45),
-            ),
+            border: selected
+                ? lumenAccentBorder(
+                    accent.withValues(alpha: 0.6),
+                    style: style,
+                    palette: p,
+                    width: 1,
+                  )
+                : style.borderAll(color: p.surfaceOutline.outlineAlpha(0.45)),
             boxShadow: style.shadows(
               selected
                   ? <BoxShadow>[
@@ -132,7 +138,14 @@ class LumenGridTile extends StatelessWidget {
             children: <Widget>[
               if (leading case final Widget leading) ...<Widget>[
                 IconTheme.merge(
-                  data: IconThemeData(color: accent, size: 28),
+                  data: IconThemeData(
+                    color: lumenVisibleIcon(
+                      accent,
+                      p,
+                      fill: selected ? accent.withValues(alpha: 0.14) : null,
+                    ),
+                    size: 28,
+                  ),
                   child: leading,
                 ),
                 const SizedBox(height: 10),

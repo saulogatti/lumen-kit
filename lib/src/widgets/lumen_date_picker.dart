@@ -6,6 +6,7 @@ import 'package:lumen_kit/src/foundation/lumen_decorations.dart';
 import 'package:lumen_kit/src/foundation/lumen_picker_support.dart';
 import 'package:lumen_kit/src/foundation/lumen_pressable.dart';
 import 'package:lumen_kit/src/foundation/lumen_tokens.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:lumen_kit/src/widgets/lumen_button.dart';
@@ -167,7 +168,7 @@ class LumenDatePicker extends StatelessWidget {
           accent: accent,
           label: label,
           hint: hint,
-          prefixIcon: Icon(Icons.calendar_today_rounded, color: accent),
+          prefixIcon: Icon(Icons.calendar_today_rounded, color: lumenVisibleIcon(accent, p)),
         ),
         isEmpty: text == null,
         child: Text(
@@ -513,7 +514,7 @@ class _CalendarView extends StatelessWidget {
                             style: text.titleSmall?.copyWith(color: p.textPrimary),
                           ),
                         ),
-                        Icon(Icons.arrow_drop_down_rounded, color: accent),
+                        Icon(Icons.arrow_drop_down_rounded, color: lumenVisibleIcon(accent, p)),
                       ],
                     ),
                   ),
@@ -603,7 +604,7 @@ class _DayCell extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: radius,
                 color: selected ? accent : accent.withValues(alpha: 0),
-                border: today && !selected ? lumenStateBorder(style, accent, 1) : null,
+                border: today && !selected ? lumenStateBorder(style, p, accent, 1) : null,
                 boxShadow: selected
                     ? style.shadows(<BoxShadow>[
                         BoxShadow(color: accent.withValues(alpha: 0.45), blurRadius: 14),

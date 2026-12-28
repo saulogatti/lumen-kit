@@ -134,9 +134,9 @@ Use `c.scaleAlpha(x)` to multiply the alpha of translucent tokens such as
 setting an absolute alpha on an opaque accent.
 
 **Accent as text or border.** Pale accents disappear on light surfaces. Use
-`lumenReadableAccent` for text and icons (pass `fill` when they sit on a tint)
-and `lumenAccentBorder` for borders, with `container: true` when the border
-only groups content. Both keep the accent unchanged on dark palettes.
+`lumenReadableAccent` for text and the icons beside it, `lumenVisibleIcon` for
+other icons (pass `fill` when they sit on a tint), and `lumenAccentBorder` for
+borders, with `container: true` when the border only groups content. All keep the accent unchanged on dark palettes.
 
 **Text and icons over an accent.** Never assume `textPrimary` is readable on
 an accent fill. Use `lumenContrastingForeground` with the colors returned by

@@ -1,6 +1,7 @@
 import 'package:lumen_kit/src/foundation/lumen_decorations.dart';
 import 'package:lumen_kit/src/foundation/lumen_pressable.dart';
 import 'package:lumen_kit/src/foundation/lumen_tokens.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:lumen_kit/src/widgets/lumen_badge.dart';
@@ -220,7 +221,13 @@ class _NavItemContent extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = LumenThemeExt.of(context).palette;
-    final Widget icon = Icon(item.icon, color: selected ? accent : p.textMuted, size: iconSize);
+    final Widget icon = Icon(
+      item.icon,
+      color: selected
+          ? lumenVisibleIcon(accent, p, fill: accent.withValues(alpha: 0.16))
+          : p.textMuted,
+      size: iconSize,
+    );
     return Column(
       mainAxisSize: MainAxisSize.min,
       spacing: 4,

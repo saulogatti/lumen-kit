@@ -28,6 +28,12 @@
   This includes an `accentColor` set by the app. `LumenCard.borderOpacity` is
   now nullable. An explicit value is used as given.
   ([#67](https://github.com/saulogatti/lumen-kit/issues/67))
+- **Visible change in light mode:** the same correction now covers accent icons
+  in fields, tiles, navigation, menus, dialogs, and messages, which reach 3:1.
+  Borders of selected and focused items reach 3:1, and those of menus, dialogs,
+  sheets, drawers, tooltips, and messages reach 2:1. `borderAlpha` in
+  `LumenDecorations.panel` and `LumenDecorations.selectable` is now nullable.
+  An explicit value is used as given. Dark mode is unchanged.
 - Fixed the mark in `LumenCheckbox` and the active text and icons in
   `LumenSegmentedControl` and `LumenStepper`, which ignored the accent fill in
   light and dark mode. When no text color is readable across the whole

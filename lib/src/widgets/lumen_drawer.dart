@@ -1,6 +1,7 @@
 import 'package:lumen_kit/src/foundation/lumen_decorations.dart';
 import 'package:lumen_kit/src/foundation/lumen_pressable.dart';
 import 'package:lumen_kit/src/foundation/lumen_tokens.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -58,7 +59,12 @@ class LumenDrawer extends StatelessWidget {
               p.backgroundDeep.withValues(alpha: 0.98),
             ),
           ),
-          border: Border(right: BorderSide(color: accent.withValues(alpha: 0.55), width: 1.2)),
+          border: Border(
+            right: BorderSide(
+              color: lumenVisibleBorder(accent.withValues(alpha: 0.55), p, container: true),
+              width: 1.2,
+            ),
+          ),
           boxShadow: style.shadows(<BoxShadow>[
             BoxShadow(
               color: accent.withValues(alpha: 0.25),
@@ -150,7 +156,13 @@ class LumenDrawerItem extends StatelessWidget {
           child: Row(
             spacing: 14,
             children: <Widget>[
-              Icon(icon, color: selected ? accent : p.textMuted, size: 20),
+              Icon(
+                icon,
+                color: selected
+                    ? lumenVisibleIcon(accent, p, fill: accent.withValues(alpha: 0.16))
+                    : p.textMuted,
+                size: 20,
+              ),
               Expanded(
                 child: Text(
                   label,

@@ -286,7 +286,7 @@ void main() {
     final p = LumenThemeExt.of(tester.element(find.text('Default'))).palette;
     expect(_iconColor(tester, Icons.star_rounded), custom);
     expect(_iconColor(tester, Icons.warning_rounded), p.warning);
-    expect(_iconColor(tester, Icons.circle_outlined), p.primary);
+    expect(_iconColor(tester, Icons.circle_outlined), sameHueAs(p.primary));
 
     await pumpBare(
       tester,

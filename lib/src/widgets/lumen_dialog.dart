@@ -1,4 +1,5 @@
 import 'package:lumen_kit/src/foundation/lumen_decorations.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -71,7 +72,7 @@ class LumenDialog extends StatelessWidget {
               style,
               accent: a,
               radius: 20,
-              borderAlpha: 0.5,
+              borderAlpha: lumenIsLight(p) ? null : 0.5,
               glowAlpha: 0.25,
               glowBlur: 32,
               glowOffset: const Offset(0, 16),
@@ -88,7 +89,11 @@ class LumenDialog extends StatelessWidget {
                         width: 40,
                         height: 40,
                         decoration: LumenDecorations.iconBox(style, accent: a),
-                        child: Icon(icon, color: a, size: 22),
+                        child: Icon(
+                          icon,
+                          color: lumenVisibleIcon(a, p, fill: a.withValues(alpha: 0.12)),
+                          size: 22,
+                        ),
                       ),
                     Expanded(
                       child: Semantics(

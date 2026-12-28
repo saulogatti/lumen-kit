@@ -268,10 +268,9 @@ class _StepCircle extends StatelessWidget {
         shape: BoxShape.circle,
         gradient: filled?.fill,
         color: active ? null : palette.surface.withValues(alpha: style.surfaceAlpha(0.7)),
-        border: style.borderAll(
-          color: active ? accent : palette.surfaceOutline.outlineAlpha(0.8),
-          width: 1.4,
-        ),
+        border: active
+            ? lumenAccentBorder(accent, style: style, palette: palette, width: 1.4)
+            : style.borderAll(color: palette.surfaceOutline.outlineAlpha(0.8), width: 1.4),
         boxShadow: style.shadows(
           current
               ? <BoxShadow>[

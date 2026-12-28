@@ -77,11 +77,13 @@ class LumenCheckbox extends StatelessWidget {
         color: (isChecked || isIndeterminate)
             ? null
             : p.surface.withValues(alpha: style.surfaceAlpha(0.7)),
-        border: style.borderAll(
-          color: (isChecked || isIndeterminate) ? accent : p.surfaceOutline.outlineAlpha(0.9),
-          width: 1.2,
-          minOpacity: kLumenControlBorderOpacity,
-        ),
+        border: (isChecked || isIndeterminate)
+            ? lumenAccentBorder(accent, style: style, palette: p)
+            : style.borderAll(
+                color: p.surfaceOutline.outlineAlpha(0.9),
+                width: 1.2,
+                minOpacity: kLumenControlBorderOpacity,
+              ),
         boxShadow: style.shadows(
           (isChecked || isIndeterminate)
               ? <BoxShadow>[

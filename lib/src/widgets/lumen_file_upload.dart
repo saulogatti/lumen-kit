@@ -1,3 +1,4 @@
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:lumen_kit/src/widgets/lumen_icon_button.dart';
@@ -232,7 +233,11 @@ class LumenFileUpload extends StatelessWidget {
             LumenLinearProgress(value: item.progress, semanticsLabel: item.name),
             Text(
               item.statusLabel,
-              style: textTheme.bodySmall?.copyWith(color: item.status._tone.colorOf(p)),
+              style: textTheme.bodySmall?.copyWith(
+                color: item.status == LumenUploadStatus.pending
+                    ? p.textMuted
+                    : lumenReadableAccent(item.status._tone.colorOf(p), p),
+              ),
             ),
           ],
         ),

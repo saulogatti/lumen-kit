@@ -11,6 +11,7 @@ import 'package:lumen_kit/src/foundation/lumen_decorations.dart';
 import 'package:lumen_kit/src/foundation/lumen_picker_support.dart';
 import 'package:lumen_kit/src/foundation/lumen_pressable.dart';
 import 'package:lumen_kit/src/foundation/lumen_tokens.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:lumen_kit/src/widgets/lumen_button.dart';
@@ -179,7 +180,7 @@ class LumenTimePicker extends StatelessWidget {
           accent: accent,
           label: label,
           hint: hint,
-          prefixIcon: Icon(Icons.schedule_rounded, color: accent),
+          prefixIcon: Icon(Icons.schedule_rounded, color: lumenVisibleIcon(accent, p)),
         ),
         isEmpty: text == null,
         child: Text(
@@ -541,7 +542,12 @@ class _PeriodToggle extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           borderRadius: radius,
-          border: style.borderAll(color: accent.withValues(alpha: 0.5)),
+          border: lumenAccentBorder(
+            accent.withValues(alpha: 0.5),
+            style: style,
+            palette: p,
+            width: 1,
+          ),
         ),
         child: Padding(
           padding: const EdgeInsets.all(2),
@@ -632,7 +638,12 @@ class _TimeColumn extends StatelessWidget {
               decoration: BoxDecoration(
                 borderRadius: style.radius(14),
                 color: accent.withValues(alpha: style.surfaceAlpha(0.12)),
-                border: style.borderAll(color: accent.withValues(alpha: 0.5)),
+                border: lumenAccentBorder(
+                  accent.withValues(alpha: 0.5),
+                  style: style,
+                  palette: p,
+                  width: 1,
+                ),
               ),
               child: ExcludeSemantics(
                 // Shrinks the digits only if the box gets narrower than they are.

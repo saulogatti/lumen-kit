@@ -26,6 +26,9 @@ abstract final class LumenDecorations {
   /// Floating panel: gradient surface, border and glow in [accent].
   ///
   /// Dialog base, tooltip, snackbar, toast and cards.
+  ///
+  /// The border is [accent] at 55% opacity, darkened on light palettes when
+  /// it would be too faint. Set [borderAlpha] to use exactly that opacity.
   static BoxDecoration panel(
     LumenPalette p,
     LumenStyle s, {
@@ -33,7 +36,7 @@ abstract final class LumenDecorations {
     double radius = 14,
     double fromAlpha = 0.98,
     double toAlpha = 0.95,
-    double borderAlpha = 0.55,
+    double? borderAlpha,
     double borderWidth = 1.2,
     double glowAlpha = 0.3,
     double glowBlur = 22,
@@ -46,10 +49,18 @@ abstract final class LumenDecorations {
         p.backgroundMid.withValues(alpha: s.surfaceAlpha(toAlpha)),
       ),
     ),
-    border: s.borderAll(
-      color: accent.withValues(alpha: borderAlpha),
-      width: borderWidth,
-    ),
+    border: borderAlpha == null
+        ? lumenAccentBorder(
+            accent.withValues(alpha: 0.55),
+            style: s,
+            palette: p,
+            width: borderWidth,
+            container: true,
+          )
+        : s.borderAll(
+            color: accent.withValues(alpha: borderAlpha),
+            width: borderWidth,
+          ),
     boxShadow: s.shadows(<BoxShadow>[
       BoxShadow(
         color: accent.withValues(alpha: glowAlpha),
@@ -61,6 +72,9 @@ abstract final class LumenDecorations {
 
   /// Selectable item (drawer, navigation, list tile): background and border
   /// [accent] glows when [selected]; transparent when not.
+  ///
+  /// The border is [accent] at 55% opacity, darkened on light palettes to
+  /// reach 3:1. Set [borderAlpha] to use exactly that opacity.
   static BoxDecoration selectable(
     LumenPalette p,
     LumenStyle s, {
@@ -68,7 +82,7 @@ abstract final class LumenDecorations {
     required bool selected,
     double radius = 12,
     double fillAlpha = 0.16,
-    double borderAlpha = 0.55,
+    double? borderAlpha,
     double borderWidth = 1,
     double glowAlpha = 0.3,
     double glowBlur = 12,
@@ -77,10 +91,17 @@ abstract final class LumenDecorations {
   }) => BoxDecoration(
     color: selected ? accent.withValues(alpha: fillAlpha) : Colors.transparent,
     borderRadius: s.radius(radius),
-    border: s.borderAll(
-      color: selected ? accent.withValues(alpha: borderAlpha) : Colors.transparent,
-      width: borderWidth,
-    ),
+    border: selected && borderAlpha == null
+        ? lumenAccentBorder(
+            accent.withValues(alpha: 0.55),
+            style: s,
+            palette: p,
+            width: borderWidth,
+          )
+        : s.borderAll(
+            color: selected ? accent.withValues(alpha: borderAlpha) : Colors.transparent,
+            width: borderWidth,
+          ),
     boxShadow: s.shadows(
       selected && glow
           ? <BoxShadow>[

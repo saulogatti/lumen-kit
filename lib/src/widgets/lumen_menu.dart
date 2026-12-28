@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:lumen_kit/src/foundation/lumen_tokens.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:lumen_kit/src/widgets/lumen_icon_button.dart';
@@ -39,7 +40,12 @@ Future<T?> showLumenMenu<T>({
   final s = LumenStyle.of(context);
   final accent = accentColor ?? p.primary;
   final text = Theme.of(context).textTheme.bodyMedium;
-  final border = s.borderAll(color: accent.withValues(alpha: 0.45), width: 1.2);
+  final border = lumenAccentBorder(
+    accent.withValues(alpha: 0.45),
+    style: s,
+    palette: p,
+    container: true,
+  );
 
   return showMenu<T>(
     context: context,
@@ -70,9 +76,9 @@ Future<T?> showLumenMenu<T>({
             child: _LumenMenuRow(
               item: item,
               color: item.destructive ? p.danger : p.textPrimary,
-              iconColor: item.destructive ? p.danger : accent,
+              iconColor: item.destructive ? p.danger : lumenVisibleIcon(accent, p),
               selected: initialValue != null && initialValue == item.value,
-              selectedColor: accent,
+              selectedColor: lumenReadableAccent(accent, p),
               style: text,
             ),
           ),

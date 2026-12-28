@@ -112,7 +112,10 @@ void main() {
       final item = items[index];
       expect(find.text(item.name), findsOneWidget);
       expect(find.text(percentages[index]), findsOneWidget);
-      expect(tester.widget<Text>(find.text(item.statusLabel)).style?.color, colors[index]);
+      expect(
+        tester.widget<Text>(find.text(item.statusLabel)).style?.color,
+        sameHueAs(colors[index]),
+      );
       expect(tester.widget<LumenLinearProgress>(bars.at(index)).value, item.progress);
       final semantics = tester.getSemantics(bars.at(index));
       expect(semantics.label, item.name);

@@ -102,7 +102,7 @@ class _LumenTabsState extends State<LumenTabs> with TickerProviderStateMixin {
       unselectedLabelColor: p.textMuted,
       indicatorSize: TabBarIndicatorSize.label,
       indicator: UnderlineTabIndicator(
-        borderSide: BorderSide(color: accent, width: 2.5),
+        borderSide: BorderSide(color: lumenVisibleBorder(accent, p), width: 2.5),
         insets: const EdgeInsets.symmetric(horizontal: 4),
       ),
       overlayColor: WidgetStatePropertyAll<Color>(accent.withValues(alpha: 0.08)),

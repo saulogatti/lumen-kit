@@ -2,6 +2,7 @@ import 'package:lumen_kit/src/foundation/lumen_decorations.dart';
 import 'package:lumen_kit/src/foundation/lumen_labeled.dart';
 import 'package:lumen_kit/src/foundation/lumen_pressable.dart';
 import 'package:lumen_kit/src/foundation/lumen_tokens.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -60,11 +61,13 @@ class LumenRadio<T> extends StatelessWidget {
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         color: p.surface.withValues(alpha: style.surfaceAlpha(0.7)),
-        border: style.borderAll(
-          color: selected ? accent : p.surfaceOutline.outlineAlpha(0.9),
-          width: 1.4,
-          minOpacity: kLumenControlBorderOpacity,
-        ),
+        border: selected
+            ? lumenAccentBorder(accent, style: style, palette: p, width: 1.4)
+            : style.borderAll(
+                color: p.surfaceOutline.outlineAlpha(0.9),
+                width: 1.4,
+                minOpacity: kLumenControlBorderOpacity,
+              ),
         boxShadow: style.shadows(
           selected
               ? <BoxShadow>[

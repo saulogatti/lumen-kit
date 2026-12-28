@@ -260,8 +260,189 @@ void main() {
           expectBorder(find.byType(type), 2);
         }
       });
+
+      testWidgets('$name em $styleName: ícones, menus e selecionados ficam visíveis', (
+        tester,
+      ) async {
+        await pumpBare(
+          tester,
+          LumenScope(
+            palette: palette,
+            style: style,
+            child: SingleChildScrollView(
+              child: Column(
+                children: <Widget>[
+                  LumenSearchBar(onChanged: (_) {}),
+                  LumenTextField(label: 'nome', icon: Icons.person, onChanged: (_) {}),
+                  LumenListTile(title: 'linha', selected: true, onTap: () {}),
+                  SizedBox(
+                    height: 120,
+                    child: LumenGridTile(
+                      title: 'grade',
+                      leading: const Icon(Icons.star),
+                      selected: true,
+                      onTap: () {},
+                    ),
+                  ),
+                  const LumenExpansionTile(
+                    title: 'expansão',
+                    initiallyExpanded: true,
+                    children: <Widget>[Text('conteúdo')],
+                  ),
+                  LumenBottomNavBar(
+                    items: const <LumenNavItem>[
+                      LumenNavItem(icon: Icons.home, label: 'Início'),
+                      LumenNavItem(icon: Icons.settings, label: 'Ajustes'),
+                    ],
+                    selectedIndex: 0,
+                    onChanged: (_) {},
+                  ),
+                  for (final tone in LumenStatusTone.values)
+                    LumenBanner(message: tone.name, tone: tone, icon: Icons.flag),
+                  LumenCheckbox(value: true, onChanged: (_) {}),
+                  LumenSwitch(value: true, onChanged: (_) {}),
+                  Builder(
+                    builder: (context) => LumenButton(
+                      label: 'menu',
+                      onPressed: () => showLumenMenu<int>(
+                        context: context,
+                        initialValue: 1,
+                        items: const <LumenMenuEntry<int>>[
+                          LumenMenuItem(value: 1, label: 'atual', icon: Icons.edit),
+                        ],
+                      ),
+                    ),
+                  ),
+                  Builder(
+                    builder: (context) => LumenButton(
+                      label: 'diálogo',
+                      onPressed: () => showDialog<void>(
+                        context: context,
+                        builder: (_) => LumenScope(
+                          palette: palette,
+                          style: style,
+                          child: const LumenDialog(
+                            title: 'título',
+                            icon: Icons.logout,
+                            content: Text('corpo'),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+
+        // Color painted by the icon, after IconTheme is applied.
+        void expectIcon(Finder icon, {double fill = 0}) {
+          final text = find.descendant(of: icon, matching: find.byType(RichText)).first;
+          final color = tester.widget<RichText>(text).text.style!.color!;
+          final behind = Color.alphaBlend(palette.primary.withValues(alpha: fill), palette.surface);
+          expect(_contrast(color, behind), greaterThanOrEqualTo(3), reason: '$icon');
+        }
+
+        void expectBorder(Finder widget, double minimum) {
+          final sides = tester
+              .widgetList<DecoratedBox>(
+                find.descendant(of: widget, matching: find.byType(DecoratedBox)),
+              )
+              .map((b) => b.decoration)
+              .whereType<BoxDecoration>()
+              .where((d) => d.border is Border)
+              .map((d) => (d.border! as Border).top)
+              .where((side) => side.style != BorderStyle.none && side.color.a > 0);
+          if (style.borderScale == 0) {
+            expect(sides, isEmpty, reason: '$widget');
+            return;
+          }
+          expect(
+            _contrast(sides.first.color, palette.surface),
+            greaterThanOrEqualTo(minimum),
+            reason: '$widget',
+          );
+        }
+
+        expectIcon(find.byIcon(Icons.search_rounded));
+        expectIcon(find.byIcon(Icons.person));
+        expectIcon(find.byIcon(Icons.star), fill: 0.14);
+        expectIcon(find.byIcon(Icons.expand_more_rounded));
+        expectIcon(find.byIcon(Icons.home), fill: 0.16);
+        for (final tone in LumenStatusTone.values) {
+          final banner = find.widgetWithText(LumenBanner, tone.name);
+          expectIcon(find.descendant(of: banner, matching: find.byIcon(Icons.flag)));
+          expectBorder(banner, 2);
+        }
+        for (final type in <Type>[
+          LumenListTile,
+          LumenGridTile,
+          LumenExpansionTile,
+          LumenCheckbox,
+          LumenSwitch,
+        ]) {
+          expectBorder(find.byType(type), 3);
+        }
+
+        await tester.ensureVisible(find.text('menu'));
+        await tester.tap(find.text('menu'));
+        await tester.pumpAndSettle();
+        expectIcon(find.byIcon(Icons.edit));
+        expect(
+          _contrast(tester.widget<Text>(find.text('atual')).style!.color!, palette.surface),
+          greaterThanOrEqualTo(4.5),
+        );
+        final shape = tester
+            .widgetList<Material>(
+              find.ancestor(of: find.text('atual'), matching: find.byType(Material)),
+            )
+            .map((m) => m.shape)
+            .whereType<RoundedRectangleBorder>()
+            .first;
+        if (style.borderScale > 0) {
+          expect(_contrast(shape.side.color, palette.surface), greaterThanOrEqualTo(2));
+        }
+        await tester.tap(find.text('atual'));
+        await tester.pumpAndSettle();
+
+        await tester.ensureVisible(find.text('diálogo'));
+        await tester.tap(find.text('diálogo'));
+        await tester.pumpAndSettle();
+        expectIcon(find.byIcon(Icons.logout), fill: 0.12);
+        expectBorder(find.byType(LumenDialog), 2);
+      });
     }
   }
+
+  test('panel e selectable: escuro e borderAlpha explícito mantêm o accent', () {
+    const accent = Color(0xFF00E5FF);
+    final dark = LumenPalette.defaultDark();
+    final light = LumenPalette.light();
+    Color panel(LumenPalette p, [double? alpha]) =>
+        (LumenDecorations.panel(p, LumenStyle.neon, accent: accent, borderAlpha: alpha).border!
+                as Border)
+            .top
+            .color;
+    Color selectable(LumenPalette p, {bool selected = true, double? alpha}) =>
+        (LumenDecorations.selectable(
+                  p,
+                  LumenStyle.neon,
+                  accent: accent,
+                  selected: selected,
+                  borderAlpha: alpha,
+                ).border!
+                as Border)
+            .top
+            .color;
+
+    expect(panel(dark), accent.withValues(alpha: 0.55));
+    expect(selectable(dark), accent.withValues(alpha: 0.55));
+    expect(panel(light, 0.2), accent.withValues(alpha: 0.2));
+    expect(selectable(light, alpha: 0.2), accent.withValues(alpha: 0.2));
+    expect(selectable(light, selected: false).a, 0);
+    expect(selectable(light), isNot(accent.withValues(alpha: 0.55)));
+  });
 
   testWidgets('escuro mantém o accent puro e borderOpacity explícito é respeitado', (tester) async {
     Future<Color> cardBorder(LumenPalette palette, double? opacity) async {

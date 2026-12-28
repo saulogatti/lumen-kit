@@ -1,4 +1,5 @@
 import 'package:lumen_kit/src/foundation/lumen_decorations.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -89,6 +90,7 @@ class LumenDropdown<T> extends StatelessWidget {
     final p = LumenThemeExt.of(context).palette;
     final style = LumenStyle.of(context);
     final accent = accentColor ?? p.primary;
+    final iconColor = lumenVisibleIcon(accent, p);
 
     return DropdownButtonFormField<T>(
       initialValue: value,
@@ -96,7 +98,7 @@ class LumenDropdown<T> extends StatelessWidget {
       validator: validator,
       autovalidateMode: autovalidateMode,
       dropdownColor: p.surface,
-      iconEnabledColor: accent,
+      iconEnabledColor: iconColor,
       style: Theme.of(context).textTheme.titleMedium?.copyWith(color: p.textPrimary),
       isExpanded: true,
       borderRadius: style.radius(12),
@@ -108,7 +110,7 @@ class LumenDropdown<T> extends StatelessWidget {
             child: Row(
               spacing: 10,
               children: <Widget>[
-                if (it.icon != null) Icon(it.icon, color: accent, size: 18),
+                if (it.icon != null) Icon(it.icon, color: iconColor, size: 18),
                 Flexible(
                   child: Text(
                     it.label,
@@ -126,7 +128,7 @@ class LumenDropdown<T> extends StatelessWidget {
         accent: accent,
         label: label,
         error: errorText,
-        prefixIcon: icon == null ? null : Icon(icon, color: accent),
+        prefixIcon: icon == null ? null : Icon(icon, color: iconColor),
       ),
     );
   }

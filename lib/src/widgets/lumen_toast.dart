@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:lumen_kit/src/foundation/lumen_decorations.dart';
 import 'package:lumen_kit/src/foundation/lumen_tokens.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:lumen_kit/src/widgets/lumen_status_chip.dart';
@@ -194,7 +195,7 @@ class _LumenToastWidgetState extends State<_LumenToastWidget> with SingleTickerP
                         mainAxisSize: MainAxisSize.min,
                         spacing: 10,
                         children: <Widget>[
-                          Icon(widget.icon, color: widget.accent, size: 18),
+                          Icon(widget.icon, color: lumenVisibleIcon(widget.accent, p), size: 18),
                           Flexible(
                             child: Text(
                               widget.message,
