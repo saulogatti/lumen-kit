@@ -27,6 +27,15 @@ shapes. It includes equivalents for cards, buttons, fields, selection,
 navigation, feedback, and tables. The back arrow restores the previous Lumen
 gallery configuration.
 
+## Choosing colors
+
+With **Lumen colors** on, pick one of the kit presets or **custom**. The custom
+option asks for a primary color. Secondary and tertiary are optional: while
+their labels say **automatic**, `LumenPalette.fromSeed` derives them. The reset button
+beside a chosen color returns it to automatic. The whole gallery follows the
+result in the selected style and in light or dark mode, and custom colors are
+kept while you try a preset.
+
 ## How the example applies the theme
 
 The [Lumen gallery](lib/main.dart) combines the selected palette and style
