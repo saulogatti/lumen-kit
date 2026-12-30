@@ -186,7 +186,12 @@ Widget build(BuildContext context) {
           ),
           border: gradientBorder
               ? null
-              : style.borderAll(color: accent.withValues(alpha: 0.35), width: 1.2),
+              : lumenAccentBorder(
+                  accent.withValues(alpha: 0.35),
+                  style: style,
+                  palette: p,
+                  container: true,
+                ),
         ),
         child: content,
       ),
@@ -241,7 +246,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     lumen_kit
-      1.7.0
+      1.7.1
   </span>
   
 </footer>

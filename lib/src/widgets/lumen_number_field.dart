@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:lumen_kit/src/foundation/lumen_decorations.dart';
 import 'package:lumen_kit/src/foundation/lumen_tokens.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -246,7 +247,7 @@ class _LumenNumberFieldState extends State<LumenNumberField> {
           widget.onSubmitted?.call(value);
         },
         validator: validator == null ? null : (text) => validator(format.parse(text ?? '')),
-        cursorColor: accent,
+        cursorColor: lumenVisibleIcon(accent, p),
         style: textStyle,
         decoration:
             LumenDecorations.input(

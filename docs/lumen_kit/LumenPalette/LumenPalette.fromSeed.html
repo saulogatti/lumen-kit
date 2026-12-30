@@ -78,9 +78,9 @@ warning, and danger use the kit defaults.</p>
 );
 </code></pre>
 <p><code>success</code>, <code>warning</code>, and <code>danger</code> override the kit's semantic colors when
-set. Omitted values stay <a href="../../lumen_kit/AppColors/success-constant.html">AppColors.success</a> and <a href="../../lumen_kit/AppColors/warning-constant.html">AppColors.warning</a>, and
-<code>danger</code> defaults to <a href="../../lumen_kit/AppColors/danger-constant.html">AppColors.danger</a> in dark mode and
-<a href="../../lumen_kit/AppColors/dangerLight-constant.html">AppColors.dangerLight</a> in light mode.</p>
+set. Omitted values are <a href="../../lumen_kit/AppColors/success-constant.html">AppColors.success</a>, <a href="../../lumen_kit/AppColors/warning-constant.html">AppColors.warning</a>, and
+<a href="../../lumen_kit/AppColors/danger-constant.html">AppColors.danger</a> in dark mode, and <a href="../../lumen_kit/AppColors/successLight-constant.html">AppColors.successLight</a>,
+<a href="../../lumen_kit/AppColors/warningLight-constant.html">AppColors.warningLight</a>, and <a href="../../lumen_kit/AppColors/dangerLight-constant.html">AppColors.dangerLight</a> in light mode.</p>
 <p>A custom <code>danger</code> becomes 20% more saturated only when both of these
 hold: its hue is less than 30 degrees from <code>primary</code> on the shorter arc, and
 its saturation is below 50%. Colors at or above 50% saturation, and colors
@@ -105,9 +105,9 @@ its saturation is below 50%. Colors at or above 50% saturation, and colors
       ? HSLColor.fromColor(secondary)
       : p.withLightness(p.lightness * 0.8);
   final sec = s.toColor();
-  final successResult = success ?? AppColors.success;
-  final warningResult = warning ?? AppColors.warning;
   final dark = brightness == Brightness.dark;
+  final successResult = success ?? (dark ? AppColors.success : AppColors.successLight);
+  final warningResult = warning ?? (dark ? AppColors.warning : AppColors.warningLight);
   final dangerResult = danger ?? (dark ? AppColors.danger : AppColors.dangerLight);
   &#47;&#47; Dull danger sitting on the primary hue is hard to tell apart from it.
   &#47;&#47; Measure the shorter arc so hues across 0° still count as nearby, and
@@ -184,7 +184,7 @@ its saturation is below 50%. Colors at or above 50% saturation, and colors
 <footer>
   <span class="no-break">
     lumen_kit
-      1.7.0
+      1.7.1
   </span>
   
 </footer>

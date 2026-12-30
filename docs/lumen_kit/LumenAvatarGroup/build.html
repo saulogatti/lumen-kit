@@ -133,13 +133,19 @@ Widget build(BuildContext context) {
 
   Widget? overflow;
   if (extra &gt; 0) {
+    final tint = accent.withValues(alpha: 0.16);
     final chip = ringed(
       Container(
         alignment: Alignment.center,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: Color.alphaBlend(accent.withValues(alpha: 0.16), p.surface),
-          border: s.borderAll(color: accent.withValues(alpha: 0.6)),
+          color: Color.alphaBlend(tint, p.surface),
+          border: lumenAccentBorder(
+            accent.withValues(alpha: 0.6),
+            style: s,
+            palette: p,
+            width: 1,
+          ),
         ),
         child: FittedBox(
           child: Padding(
@@ -147,7 +153,7 @@ Widget build(BuildContext context) {
             child: Text(
               &#39;+$extra&#39;,
               style: TextStyle(
-                color: accent,
+                color: lumenReadableAccent(accent, p, fill: tint),
                 fontWeight: FontWeight.w700,
                 fontSize: radius * 0.7,
               ),
@@ -218,7 +224,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     lumen_kit
-      1.7.0
+      1.7.1
   </span>
   
 </footer>

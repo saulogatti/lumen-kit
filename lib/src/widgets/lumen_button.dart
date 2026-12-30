@@ -148,6 +148,9 @@ class LumenButton extends StatelessWidget {
   /// palette color without a tone. Solid buttons default to the [tone] color,
   /// or to the secondary palette color, for the shadow. It never changes the
   /// solid fill; use [tone] for that.
+  ///
+  /// On light palettes, outline and ghost colors are darkened when needed to
+  /// stay readable.
   final Color? accentColor;
 
   /// Semantic color of the button, resolved from the active palette.
@@ -179,7 +182,7 @@ class LumenButton extends StatelessWidget {
         ? style.fill(toneColor == null ? palette.accentGradient : _toneGradient(toneColor))
         : null;
     final fg = fill == null
-        ? accent
+        ? lumenReadableAccent(accent, palette)
         : lumenContrastingForeground(fill.colors, backdrop: palette.surface, palette: palette);
     final content = LumenActionContent(
       color: fg,
@@ -246,7 +249,7 @@ class LumenButton extends StatelessWidget {
       decoration: BoxDecoration(
         color: palette.surface.withValues(alpha: style.surfaceAlpha(0.35)),
         borderRadius: style.radius(borderRadius),
-        border: style.borderAll(color: accent.withValues(alpha: 0.85), width: 1.2),
+        border: lumenAccentBorder(accent.withValues(alpha: 0.85), style: style, palette: palette),
         boxShadow: style.shadows(
           enabled
               ? <BoxShadow>[

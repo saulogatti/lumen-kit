@@ -92,7 +92,12 @@ resolved from <code>context</code> before opening the menu.</p>
   final s = LumenStyle.of(context);
   final accent = accentColor ?? p.primary;
   final text = Theme.of(context).textTheme.bodyMedium;
-  final border = s.borderAll(color: accent.withValues(alpha: 0.45), width: 1.2);
+  final border = lumenAccentBorder(
+    accent.withValues(alpha: 0.45),
+    style: s,
+    palette: p,
+    container: true,
+  );
 
   return showMenu&lt;T&gt;(
     context: context,
@@ -123,9 +128,9 @@ resolved from <code>context</code> before opening the menu.</p>
             child: _LumenMenuRow(
               item: item,
               color: item.destructive ? p.danger : p.textPrimary,
-              iconColor: item.destructive ? p.danger : accent,
+              iconColor: item.destructive ? p.danger : lumenVisibleIcon(accent, p),
               selected: initialValue != null &amp;&amp; initialValue == item.value,
-              selectedColor: accent,
+              selectedColor: lumenReadableAccent(accent, p),
               style: text,
             ),
           ),
@@ -159,7 +164,7 @@ resolved from <code>context</code> before opening the menu.</p>
 <footer>
   <span class="no-break">
     lumen_kit
-      1.7.0
+      1.7.1
   </span>
   
 </footer>

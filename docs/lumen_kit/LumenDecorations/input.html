@@ -54,7 +54,7 @@
 
     <section class="multi-line-signature">
       
-<span class="returntype"><a href="https://pub.dev/documentation/material_ui/1.12.0/material_ui/InputDecoration-class.html">InputDecoration</a></span>
+<span class="returntype"><a href="https://pub.dev/documentation/material_ui/1.14.0/material_ui/InputDecoration-class.html">InputDecoration</a></span>
 <span class="name ">input</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="input-param-p"><span class="type-annotation"><a href="../../lumen_kit/LumenPalette-class.html">LumenPalette</a></span> <span class="parameter-name">p</span>, </span></li>
 <li><span class="parameter" id="input-param-s"><span class="type-annotation"><a href="../../lumen_kit/LumenStyle-class.html">LumenStyle</a></span> <span class="parameter-name">s</span>, {</span></li>
 <li><span class="parameter" id="input-param-accent"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span> <span class="parameter-name">accent</span>, </span></li>
@@ -67,7 +67,7 @@
 <li><span class="parameter" id="input-param-suffixIcon"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a>?</span> <span class="parameter-name">suffixIcon</span>, </span></li>
 <li><span class="parameter" id="input-param-contentPadding"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/EdgeInsetsGeometry-class.html">EdgeInsetsGeometry</a>?</span> <span class="parameter-name">contentPadding</span>, </span></li>
 <li><span class="parameter" id="input-param-isDense"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">isDense</span> = <span class="default-value">false</span>, </span></li>
-<li><span class="parameter" id="input-param-enabledBorderAlpha"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">enabledBorderAlpha</span> = <span class="default-value">0.35</span>, </span></li>
+<li><span class="parameter" id="input-param-enabledBorderAlpha"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">enabledBorderAlpha</span>, </span></li>
 </ol>})
 
       
@@ -76,6 +76,10 @@
     
 <section class="desc markdown">
   <p>Text field decoration (text field, search, dropdown, date).</p>
+<p>By default the resting border is <code>accent</code> at 35% opacity. On light
+surfaces, the resting and focused borders are darkened when needed to
+reach 3:1 contrast. Set <code>enabledBorderAlpha</code> to use <code>accent</code> at exactly
+that opacity at rest, without the correction.</p>
 </section>
 
 
@@ -95,7 +99,7 @@
   Widget? suffixIcon,
   EdgeInsetsGeometry? contentPadding,
   bool isDense = false,
-  double enabledBorderAlpha = 0.35,
+  double? enabledBorderAlpha,
 }) {
   OutlineInputBorder border(Color color, [double width = 1]) =&gt; OutlineInputBorder(
     borderRadius: s.radius(radius),
@@ -116,9 +120,14 @@
     labelStyle: TextStyle(color: p.textMuted),
     hintStyle: TextStyle(color: p.textMuted),
     helperStyle: TextStyle(color: p.textMuted),
-    enabledBorder: border(accent.withValues(alpha: enabledBorderAlpha)),
+    enabledBorder: border(
+      enabledBorderAlpha == null
+          ? lumenVisibleBorder(accent.withValues(alpha: 0.35), p)
+          : accent.withValues(alpha: enabledBorderAlpha),
+    ),
     disabledBorder: border(p.surfaceOutline.outlineAlpha(0.5)),
-    focusedBorder: border(accent, 1.4),
+    &#47;&#47; Without the correction, a pale accent would make the border fade on focus.
+    focusedBorder: border(lumenVisibleBorder(accent, p), 1.4),
     errorBorder: border(p.danger),
     focusedErrorBorder: border(p.danger, 1.4),
   );
@@ -150,7 +159,7 @@
 <footer>
   <span class="no-break">
     lumen_kit
-      1.7.0
+      1.7.1
   </span>
   
 </footer>

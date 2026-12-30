@@ -1,3 +1,4 @@
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -58,7 +59,12 @@ class _LumenBottomSheetShell extends StatelessWidget {
             ),
           ),
           borderRadius: sheetRadius,
-          border: Border(top: BorderSide(color: accent.withValues(alpha: 0.55), width: 1.2)),
+          border: Border(
+            top: BorderSide(
+              color: lumenVisibleBorder(accent.withValues(alpha: 0.55), p, container: true),
+              width: 1.2,
+            ),
+          ),
           boxShadow: style.shadows(<BoxShadow>[
             BoxShadow(
               color: accent.withValues(alpha: 0.25),

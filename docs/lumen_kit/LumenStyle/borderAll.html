@@ -57,6 +57,7 @@
 <span class="returntype"><a href="https://api.flutter.dev/flutter/painting/Border-class.html">Border</a></span>
 <span class="name ">borderAll</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="borderAll-param-color"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span> <span class="parameter-name">color</span> = <span class="default-value">const Color(0xFF000000)</span>, </span></li>
 <li><span class="parameter" id="borderAll-param-width"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">width</span> = <span class="default-value">1</span>, </span></li>
+<li><span class="parameter" id="borderAll-param-minOpacity"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">minOpacity</span> = <span class="default-value">0</span>, </span></li>
 </ol>})
 
       
@@ -65,17 +66,29 @@
     
 <section class="desc markdown">
   <p>Uniform border with style-adjusted thickness and opacity.</p>
+<p><a href="../../lumen_kit/LumenStyle/borderOpacity.html">borderOpacity</a> does not dim <code>color</code> below <code>minOpacity</code>. A <code>color</code> that is
+already more translucent than <code>minOpacity</code> is not made more opaque by it.
+Use it for controls identified only by their outline.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">Border borderAll({Color color = const Color(0xFF000000), double width = 1}) {
+  <pre class="language-dart"><code class="language-dart">Border borderAll({
+  Color color = const Color(0xFF000000),
+  double width = 1,
+  double minOpacity = 0,
+}) {
   if (borderScale == 0) {
     return const Border();
   }
-  return Border.all(color: color.scaleAlpha(borderOpacity), width: width * borderScale);
+  final scaled = color.scaleAlpha(borderOpacity);
+  final floor = math.min(minOpacity, color.a);
+  return Border.all(
+    color: scaled.a &lt; floor ? color.withValues(alpha: floor) : scaled,
+    width: width * borderScale,
+  );
 }</code></pre>
 </section>
 
@@ -104,7 +117,7 @@
 <footer>
   <span class="no-break">
     lumen_kit
-      1.7.0
+      1.7.1
   </span>
   
 </footer>

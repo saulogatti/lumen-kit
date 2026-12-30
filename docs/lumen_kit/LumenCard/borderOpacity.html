@@ -55,7 +55,7 @@
     
       <section class="multi-line-signature">
         
-        <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>
+        <a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?
         <span class="name ">borderOpacity</span>
         <div class="features"><span class="feature">final</span></div>
 
@@ -63,12 +63,14 @@
       
 <section class="desc markdown">
   <p>Highlight border opacity.</p>
+<p>Default: 0.35, darkened on light palettes when the border would be too
+faint. A value set here is used as given.</p>
 </section>
 
       
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">final double borderOpacity;</code></pre>
+  <pre class="language-dart"><code class="language-dart">final double? borderOpacity;</code></pre>
 </section>
 
 
@@ -97,7 +99,7 @@
 <footer>
   <span class="no-break">
     lumen_kit
-      1.7.0
+      1.7.1
   </span>
   
 </footer>

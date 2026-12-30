@@ -14,7 +14,7 @@ class LumenLinearProgress extends StatelessWidget {
   ///
   /// [gradient] defaults to the palette's accent gradient, [glowColor] to
   /// its secondary color, and [trackColor] to its surface outline with
-  /// `outlineAlpha(0.4)` applied. The active style controls gradient and glow
+  /// `trackAlpha(0.4)` applied. The active style controls gradient and glow
   /// rendering. [semanticsLabel] optionally labels the indicator, which
   /// announces determinate progress as a percentage. [key] identifies the widget.
   const LumenLinearProgress({
@@ -63,7 +63,7 @@ class LumenLinearProgress extends StatelessWidget {
     final style = LumenStyle.of(context);
     final g = gradient ?? p.accentGradient;
     final glow = glowColor ?? p.secondary;
-    final track = trackColor ?? p.surfaceOutline.outlineAlpha(0.4);
+    final track = trackColor ?? p.surfaceOutline.trackAlpha(0.4);
 
     return _ProgressSemantics(
       label: semanticsLabel,
@@ -198,7 +198,7 @@ class LumenCircularProgress extends StatefulWidget {
   /// [size] defaults to 32 and [strokeWidth] to 3 logical pixels.
   ///
   /// [gradient] defaults to the palette's accent gradient and [trackColor] to
-  /// its surface outline with `outlineAlpha(0.4)` applied. [glowColor]
+  /// its surface outline with `trackAlpha(0.4)` applied. [glowColor]
   /// overrides the glow, which otherwise follows the arc gradient and appears
   /// only in glow shadow styles. [semanticsLabel] optionally labels the
   /// indicator, which announces determinate progress as a percentage. [key]
@@ -278,7 +278,7 @@ class _LumenCircularProgressState extends State<LumenCircularProgress>
     final p = LumenThemeExt.of(context).palette;
     final style = LumenStyle.of(context);
     final g = widget.gradient ?? p.accentGradient;
-    final track = widget.trackColor ?? p.surfaceOutline.outlineAlpha(0.4);
+    final track = widget.trackColor ?? p.surfaceOutline.trackAlpha(0.4);
 
     return _ProgressSemantics(
       label: widget.semanticsLabel,

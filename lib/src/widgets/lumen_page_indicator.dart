@@ -1,5 +1,6 @@
 import 'package:lumen_kit/src/foundation/lumen_pressable.dart';
 import 'package:lumen_kit/src/foundation/lumen_tokens.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -90,6 +91,7 @@ class LumenPageIndicator extends StatelessWidget {
     final p = LumenThemeExt.of(context).palette;
     final s = LumenStyle.of(context);
     final accent = accentColor ?? p.primary;
+    final active = lumenVisibleIcon(accent, p);
     final idle = p.textMuted.scaleAlpha(0.35);
     final current = page.round().clamp(0, count == 0 ? 0 : count - 1);
     final label = semanticsLabel ?? (int i, int n) => '${i + 1}/$n';
@@ -97,7 +99,7 @@ class LumenPageIndicator extends StatelessWidget {
 
     Widget dot(int i) {
       final t = (1 - (page - i).abs()).clamp(0.0, 1.0);
-      final color = Color.lerp(idle, accent, t)!;
+      final color = Color.lerp(idle, active, t)!;
       final Widget body = AnimatedContainer(
         duration: duration,
         curve: Curves.easeOutCubic,
@@ -280,7 +282,13 @@ class _LumenCarouselState extends State<LumenCarousel> {
           decoration: BoxDecoration(
             borderRadius: s.radius(widget.radius),
             color: p.surface,
-            border: s.borderAll(color: accent.withValues(alpha: 0.35)),
+            border: lumenAccentBorder(
+              accent.withValues(alpha: 0.35),
+              style: s,
+              palette: p,
+              width: 1,
+              container: true,
+            ),
             boxShadow: s.shadows(<BoxShadow>[
               BoxShadow(
                 color: accent.withValues(alpha: 0.2),

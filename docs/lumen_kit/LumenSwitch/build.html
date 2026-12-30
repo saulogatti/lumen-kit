@@ -126,10 +126,13 @@ Widget build(BuildContext context) {
           ? accent.withValues(alpha: 0.25)
           : p.surface.withValues(alpha: style.surfaceAlpha(0.7)),
       borderRadius: style.radius(30),
-      border: style.borderAll(
-        color: value ? accent.withValues(alpha: 0.9) : p.surfaceOutline.outlineAlpha(0.8),
-        width: 1.2,
-      ),
+      border: value
+          ? lumenAccentBorder(accent.withValues(alpha: 0.9), style: style, palette: p)
+          : style.borderAll(
+              color: p.surfaceOutline.outlineAlpha(0.8),
+              width: 1.2,
+              minOpacity: kLumenControlBorderOpacity,
+            ),
       boxShadow: style.shadows(
         value
             ? &lt;BoxShadow&gt;[
@@ -197,7 +200,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     lumen_kit
-      1.7.0
+      1.7.1
   </span>
   
 </footer>

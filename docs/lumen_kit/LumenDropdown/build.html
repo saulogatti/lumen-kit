@@ -112,6 +112,7 @@ Widget build(BuildContext context) {
   final p = LumenThemeExt.of(context).palette;
   final style = LumenStyle.of(context);
   final accent = accentColor ?? p.primary;
+  final iconColor = lumenVisibleIcon(accent, p);
 
   return DropdownButtonFormField&lt;T&gt;(
     initialValue: value,
@@ -119,7 +120,7 @@ Widget build(BuildContext context) {
     validator: validator,
     autovalidateMode: autovalidateMode,
     dropdownColor: p.surface,
-    iconEnabledColor: accent,
+    iconEnabledColor: iconColor,
     style: Theme.of(context).textTheme.titleMedium?.copyWith(color: p.textPrimary),
     isExpanded: true,
     borderRadius: style.radius(12),
@@ -131,7 +132,7 @@ Widget build(BuildContext context) {
           child: Row(
             spacing: 10,
             children: &lt;Widget&gt;[
-              if (it.icon != null) Icon(it.icon, color: accent, size: 18),
+              if (it.icon != null) Icon(it.icon, color: iconColor, size: 18),
               Flexible(
                 child: Text(
                   it.label,
@@ -149,7 +150,7 @@ Widget build(BuildContext context) {
       accent: accent,
       label: label,
       error: errorText,
-      prefixIcon: icon == null ? null : Icon(icon, color: accent),
+      prefixIcon: icon == null ? null : Icon(icon, color: iconColor),
     ),
   );
 }</code></pre>
@@ -180,7 +181,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     lumen_kit
-      1.7.0
+      1.7.1
   </span>
   
 </footer>

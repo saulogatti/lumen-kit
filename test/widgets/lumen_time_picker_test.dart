@@ -447,7 +447,8 @@ void main() {
 
     expect(frameColor(), primary.withValues(alpha: 0));
     await _key(tester, LogicalKeyboardKey.arrowUp);
-    expect(frameColor(), primary);
+    expect(frameColor(), sameHueAs(primary));
+    expect(frameColor().a, 1);
   });
 
   testWidgets('no estilo soft o foco aparece no accent', (tester) async {

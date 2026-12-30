@@ -1,5 +1,6 @@
 import 'package:lumen_kit/src/foundation/lumen_decorations.dart';
 import 'package:lumen_kit/src/foundation/lumen_tokens.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:lumen_kit/src/widgets/lumen_button.dart';
@@ -143,10 +144,9 @@ class LumenFileUploadPanel extends StatelessWidget {
             ? accent.withValues(alpha: 0.1)
             : p.surface.withValues(alpha: s.surfaceAlpha(0.35)),
         borderRadius: s.radius(16),
-        border: s.borderAll(
-          color: highlighted ? accent.withValues(alpha: 0.9) : p.surfaceOutline.outlineAlpha(0.5),
-          width: highlighted ? 1.6 : 1.2,
-        ),
+        border: highlighted
+            ? lumenAccentBorder(accent.withValues(alpha: 0.9), style: s, palette: p, width: 1.6)
+            : s.borderAll(color: p.surfaceOutline.outlineAlpha(0.5), width: 1.2),
         boxShadow: s.shadows(
           highlighted
               ? <BoxShadow>[BoxShadow(color: accent.withValues(alpha: 0.3), blurRadius: 22)]
@@ -173,7 +173,15 @@ class LumenFileUploadPanel extends StatelessWidget {
                   fillAlpha: highlighted ? 0.24 : 0.12,
                   borderAlpha: highlighted ? 0.8 : 0.45,
                 ),
-                child: Icon(icon, size: 28, color: accent),
+                child: Icon(
+                  icon,
+                  size: 28,
+                  color: lumenVisibleIcon(
+                    accent,
+                    p,
+                    fill: accent.withValues(alpha: highlighted ? 0.24 : 0.12),
+                  ),
+                ),
               ),
               Text(
                 title,

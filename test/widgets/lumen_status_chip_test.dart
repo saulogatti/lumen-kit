@@ -22,7 +22,10 @@ void main() {
       tester,
       const LumenStatusChip(label: 'Falhou', tone: LumenStatusTone.danger, icon: Icons.error),
     );
-    expect(tester.widget<Icon>(find.byIcon(Icons.error)).color, LumenPalette.light().danger);
+    expect(
+      tester.widget<Icon>(find.byIcon(Icons.error)).color,
+      sameHueAs(LumenPalette.light().danger),
+    );
     expect(find.text('Falhou'), findsOneWidget);
   });
 }

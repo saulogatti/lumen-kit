@@ -139,7 +139,9 @@ Widget build(BuildContext context) {
         decoration: BoxDecoration(
           borderRadius: s.radius(buttonSize &#47; 2 + 3),
           color: p.surface.withValues(alpha: s.surfaceAlpha(0.6)),
-          border: s.borderAll(color: accent.withValues(alpha: enabled ? 0.5 : 0.25), width: 1.2),
+          border: enabled
+              ? lumenAccentBorder(accent.withValues(alpha: 0.5), style: s, palette: p)
+              : s.borderAll(color: accent.withValues(alpha: 0.25), width: 1.2),
         ),
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -211,7 +213,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     lumen_kit
-      1.7.0
+      1.7.1
   </span>
   
 </footer>

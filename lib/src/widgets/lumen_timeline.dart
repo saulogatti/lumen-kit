@@ -4,6 +4,7 @@ import 'package:flutter/rendering.dart';
 import 'package:lumen_kit/src/foundation/lumen_decorations.dart';
 import 'package:lumen_kit/src/foundation/lumen_pressable.dart';
 import 'package:lumen_kit/src/foundation/lumen_tokens.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:lumen_kit/src/widgets/lumen_status_chip.dart';
@@ -279,7 +280,7 @@ class _TimelineTile extends StatelessWidget {
         accent: accent,
         selected: highlighted,
         fillAlpha: 0.1,
-        borderAlpha: 0.45,
+        borderAlpha: lumenIsLight(p) ? null : 0.45,
         // A shadow shows through the translucent fill (solid in brutal, grey in
         // flat); the marker carries the glow instead.
         glow: false,
@@ -607,15 +608,26 @@ class _Marker extends StatelessWidget {
             highlighted ? accent.withValues(alpha: 0.22) : palette.surface,
             base,
           ),
-          border: style.borderAll(
-            color: highlighted ? accent : accent.withValues(alpha: 0.55),
+          border: lumenAccentBorder(
+            highlighted ? accent : accent.withValues(alpha: 0.55),
+            style: style,
+            palette: palette,
             width: highlighted ? 2 : 1.4,
           ),
           boxShadow: glow,
         ),
-        child: Icon(icon, size: 14, color: accent),
+        child: Icon(
+          icon,
+          size: 14,
+          color: lumenVisibleIcon(
+            accent,
+            palette,
+            fill: highlighted ? accent.withValues(alpha: 0.22) : null,
+          ),
+        ),
       );
     } else {
+      final dot = lumenVisibleIcon(accent, palette);
       marker = SizedBox.square(
         dimension: _kRailWidth,
         child: Center(
@@ -625,9 +637,9 @@ class _Marker extends StatelessWidget {
             height: highlighted ? 14 : 10,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: accent,
+              color: dot,
               border: style.borderAll(
-                color: highlighted ? palette.backgroundDeep : accent,
+                color: highlighted ? palette.backgroundDeep : dot,
                 width: highlighted ? 2.5 : 1,
               ),
               boxShadow: glow,

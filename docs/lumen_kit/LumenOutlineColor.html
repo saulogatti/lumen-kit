@@ -55,8 +55,8 @@
     
 <section class="desc markdown">
   <p>Adjusts opacity for Lumen palette colors.</p>
-<p>Use <a href="../lumen_kit/LumenOutlineColor/scaleAlpha.html">scaleAlpha</a> to multiply the current alpha and <a href="../lumen_kit/LumenOutlineColor/outlineAlpha.html">outlineAlpha</a> to
-preserve faint neutral outlines.</p>
+<p>Use <a href="../lumen_kit/LumenOutlineColor/scaleAlpha.html">scaleAlpha</a> to multiply the current alpha, <a href="../lumen_kit/LumenOutlineColor/outlineAlpha.html">outlineAlpha</a> for outlines,
+and <a href="../lumen_kit/LumenOutlineColor/trackAlpha.html">trackAlpha</a> for the empty part of a bar.</p>
 </section>
 
     <section>
@@ -117,6 +117,23 @@ requested there is an absolute alpha, and <code>1 * factor</code> would only mat
 
 </dd>
 
+        <dt id="trackAlpha" class="callable">
+  <span class="name"><a href="../lumen_kit/LumenOutlineColor/trackAlpha.html">trackAlpha</a></span><span class="signature">(<wbr><span class="parameter" id="trackAlpha-param-alpha"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">alpha</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+      <p class="from-extension">
+        <span>Available on <a href="https://api.flutter.dev/flutter/dart-ui/Color-class.html">Color</a>,
+        provided by the <a href="../lumen_kit/LumenOutlineColor.html">LumenOutlineColor</a> extension</span>
+      </p>
+  Applies <code>alpha</code> to the pending part of a slider, progress bar, or stepper.
+  
+
+</dd>
+
     </dl>
   </section>
     
@@ -147,7 +164,7 @@ requested there is an absolute alpha, and <code>1 * factor</code> would only mat
 <footer>
   <span class="no-break">
     lumen_kit
-      1.7.0
+      1.7.1
   </span>
   
 </footer>

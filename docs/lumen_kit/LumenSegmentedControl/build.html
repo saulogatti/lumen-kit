@@ -124,7 +124,10 @@ Widget build(BuildContext context) {
       children: List&lt;Widget&gt;.generate(items.length, (i) {
         final selected = i == selectedIndex;
         final it = items[i];
-        final fg = selected ? p.textPrimary : p.textMuted;
+        final active = selected
+            ? lumenReadableFill(LumenDecorations.accent(p, accent), style: style, palette: p)
+            : null;
+        final fg = active?.foreground ?? p.textMuted;
         return Expanded(
           child: LumenPressable(
             onTap: () =&gt; onChanged(i),
@@ -135,7 +138,7 @@ Widget build(BuildContext context) {
               padding: const EdgeInsets.symmetric(vertical: 10),
               decoration: BoxDecoration(
                 borderRadius: style.radius(24),
-                gradient: style.fill(selected ? LumenDecorations.accent(p, accent) : null),
+                gradient: active?.fill,
                 boxShadow: style.shadows(
                   selected
                       ? &lt;BoxShadow&gt;[
@@ -198,7 +201,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     lumen_kit
-      1.7.0
+      1.7.1
   </span>
   
 </footer>

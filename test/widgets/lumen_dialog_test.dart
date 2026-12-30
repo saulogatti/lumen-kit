@@ -55,6 +55,6 @@ void main() {
         accent: accent,
       ),
     );
-    expect(tester.widget<Icon>(find.byIcon(Icons.logout)).color, accent);
+    expect(tester.widget<Icon>(find.byIcon(Icons.logout)).color, sameHueAs(accent));
   });
 }

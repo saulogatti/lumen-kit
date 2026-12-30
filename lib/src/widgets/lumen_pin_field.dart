@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:lumen_kit/src/foundation/lumen_tokens.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -240,10 +241,12 @@ class _PinCell extends StatelessWidget {
         decoration: BoxDecoration(
           color: palette.surface.withValues(alpha: style.surfaceAlpha(0.7)),
           borderRadius: style.radius(10),
-          border: style.borderAll(
-            color: active ? accent : palette.surfaceOutline.outlineAlpha(0.7),
-            width: active ? 1.4 : 1,
-          ),
+          border: active
+              ? lumenAccentBorder(accent, style: style, palette: palette, width: 1.4)
+              : style.borderAll(
+                  color: palette.surfaceOutline.outlineAlpha(0.7),
+                  minOpacity: kLumenControlBorderOpacity,
+                ),
         ),
         child: Center(
           child: Text(

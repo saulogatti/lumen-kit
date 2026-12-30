@@ -60,7 +60,7 @@
 <li><span class="parameter" id="param-padding"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/painting/EdgeInsetsGeometry-class.html">EdgeInsetsGeometry</a></span> <span class="parameter-name">padding</span> = <span class="default-value">const EdgeInsets.all(20)</span>, </span></li>
 <li><span class="parameter" id="param-borderRadius"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">borderRadius</span> = <span class="default-value">20</span>, </span></li>
 <li><span class="parameter" id="param-onTap"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onTap</span>, </span></li>
-<li><span class="parameter" id="param-borderOpacity"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">borderOpacity</span> = <span class="default-value">0.35</span>, </span></li>
+<li><span class="parameter" id="param-borderOpacity"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">borderOpacity</span>, </span></li>
 <li><span class="parameter" id="param-glow"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">glow</span> = <span class="default-value">false</span>, </span></li>
 </ol>})
     </section>
@@ -72,7 +72,7 @@
 palette's primary color. <code>padding</code> defaults to 20 logical pixels on all
 sides, and <code>borderRadius</code> defaults to 20 logical pixels.</p>
 <p><code>onTap</code> makes the card interactive; without it, the card is not tappable.
-<code>borderOpacity</code> defaults to 0.35, and <code>glow</code> defaults to false. The
+<code>borderOpacity</code> defaults to 0.35, adjusted on light palettes, and <code>glow</code> defaults to false. The
 current Lumen style controls how the border, corners, and glow are drawn.</p>
 <pre class="language-dart"><code class="language-dart">final card = LumenCard(
   onTap: () {},
@@ -93,7 +93,7 @@ current Lumen style controls how the border, corners, and glow are drawn.</p>
   this.padding = const EdgeInsets.all(20),
   this.borderRadius = 20,
   this.onTap,
-  this.borderOpacity = 0.35,
+  this.borderOpacity,
   this.glow = false,
 });</code></pre>
 </section>
@@ -123,7 +123,7 @@ current Lumen style controls how the border, corners, and glow are drawn.</p>
 <footer>
   <span class="no-break">
     lumen_kit
-      1.7.0
+      1.7.1
   </span>
   
 </footer>

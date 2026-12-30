@@ -132,7 +132,13 @@ Widget build(BuildContext context) {
         child: Row(
           spacing: 14,
           children: &lt;Widget&gt;[
-            Icon(icon, color: selected ? accent : p.textMuted, size: 20),
+            Icon(
+              icon,
+              color: selected
+                  ? lumenVisibleIcon(accent, p, fill: accent.withValues(alpha: 0.16))
+                  : p.textMuted,
+              size: 20,
+            ),
             Expanded(
               child: Text(
                 label,
@@ -176,7 +182,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     lumen_kit
-      1.7.0
+      1.7.1
   </span>
   
 </footer>

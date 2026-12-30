@@ -147,13 +147,13 @@ void main() {
     final selected = _decoration(tester, 'Marcado');
     expect(selected.color, accent.withValues(alpha: 0.14));
     expect(selected.boxShadow, isNotNull);
-    expect((selected.border! as Border).top.color, accent.withValues(alpha: 0.6));
+    expect((selected.border! as Border).top.color, sameHueAs(accent));
     expect(_decoration(tester, 'Normal').boxShadow, isNull);
 
     final icon = tester.renderObject<RenderParagraph>(
       find.descendant(of: find.byIcon(Icons.star), matching: find.byType(RichText)),
     );
-    expect(icon.text.style?.color, accent);
+    expect(icon.text.style?.color, sameHueAs(accent));
   });
 
   testWidgets('LumenGridTile anuncia botão e seleção ao leitor de tela', (tester) async {

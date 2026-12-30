@@ -127,7 +127,7 @@ Widget build(BuildContext context) {
     child: Row(
       spacing: 8,
       children: &lt;Widget&gt;[
-        Icon(icon ?? tone.icon, size: 20, color: color),
+        Icon(icon ?? tone.icon, size: 20, color: lumenVisibleIcon(color, p)),
         Expanded(
           child: Text(
             message,
@@ -176,7 +176,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     lumen_kit
-      1.7.0
+      1.7.1
   </span>
   
 </footer>

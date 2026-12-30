@@ -54,6 +54,14 @@ class AppColors {
   /// reach about 5:1 contrast on white (WCAG AA asks for 4.5:1).
   static const Color dangerLight = Color(0xFFE00029);
 
+  /// [success] on light backgrounds: same hue family, darker, at about 5:1
+  /// contrast on white (WCAG AA asks for 4.5:1).
+  static const Color successLight = Color(0xFF007A53);
+
+  /// [warning] on light backgrounds: same hue family, darker, at about 5:1
+  /// contrast on white (WCAG AA asks for 4.5:1).
+  static const Color warningLight = Color(0xFF946000);
+
   /// Gradient application background pattern.
   static const LinearGradient backgroundGradient = LinearGradient(
     begin: Alignment.topLeft,

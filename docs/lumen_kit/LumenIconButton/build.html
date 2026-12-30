@@ -123,7 +123,7 @@ Widget build(BuildContext context) {
       ? style.fill(palette.accentGradient)
       : null;
   final fg = fill == null
-      ? accent
+      ? lumenReadableAccent(accent, palette)
       : lumenContrastingForeground(fill.colors, backdrop: palette.surface, palette: palette);
 
   final Widget content = Center(
@@ -163,7 +163,7 @@ Widget build(BuildContext context) {
       decoration: BoxDecoration(
         color: palette.surface.withValues(alpha: style.surfaceAlpha(0.35)),
         borderRadius: radius,
-        border: style.borderAll(color: accent.withValues(alpha: 0.85), width: 1.2),
+        border: lumenAccentBorder(accent.withValues(alpha: 0.85), style: style, palette: palette),
         boxShadow: style.shadows(
           enabled
               ? &lt;BoxShadow&gt;[
@@ -219,7 +219,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     lumen_kit
-      1.7.0
+      1.7.1
   </span>
   
 </footer>

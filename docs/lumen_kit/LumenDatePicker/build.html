@@ -138,7 +138,7 @@ Widget build(BuildContext context) {
         accent: accent,
         label: label,
         hint: hint,
-        prefixIcon: Icon(Icons.calendar_today_rounded, color: accent),
+        prefixIcon: Icon(Icons.calendar_today_rounded, color: lumenVisibleIcon(accent, p)),
       ),
       isEmpty: text == null,
       child: Text(
@@ -175,7 +175,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     lumen_kit
-      1.7.0
+      1.7.1
   </span>
   
 </footer>

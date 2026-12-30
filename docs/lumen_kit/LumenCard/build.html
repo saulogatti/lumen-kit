@@ -126,7 +126,18 @@ Widget build(BuildContext context) {
             p.backgroundMid.withValues(alpha: style.surfaceAlpha(0.85)),
           ),
         ),
-        border: style.borderAll(color: a.withValues(alpha: borderOpacity), width: 1.2),
+        border: switch (borderOpacity) {
+          final double opacity =&gt; style.borderAll(
+            color: a.withValues(alpha: opacity),
+            width: 1.2,
+          ),
+          null =&gt; lumenAccentBorder(
+            a.withValues(alpha: 0.35),
+            style: style,
+            palette: p,
+            container: true,
+          ),
+        },
       ),
       child: child,
     ),
@@ -177,7 +188,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     lumen_kit
-      1.7.0
+      1.7.1
   </span>
   
 </footer>

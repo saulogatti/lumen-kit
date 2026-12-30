@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart' show TextInputFormatter;
 import 'package:lumen_kit/src/foundation/lumen_decorations.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -209,7 +210,7 @@ class _LumenTextFieldState extends State<LumenTextField> {
       maxLength: widget.maxLength,
       inputFormatters: widget.inputFormatters,
       autofillHints: widget.autofillHints,
-      cursorColor: accent,
+      cursorColor: lumenVisibleIcon(accent, p),
       style: Theme.of(context).textTheme.titleMedium?.copyWith(color: p.textPrimary),
       decoration: LumenDecorations.input(
         p,
@@ -219,7 +220,9 @@ class _LumenTextFieldState extends State<LumenTextField> {
         hint: widget.hint,
         helper: widget.helperText,
         error: widget.errorText,
-        prefixIcon: widget.icon == null ? null : Icon(widget.icon, color: accent),
+        prefixIcon: widget.icon == null
+            ? null
+            : Icon(widget.icon, color: lumenVisibleIcon(accent, p)),
         suffixIcon: widget.suffix,
       ).copyWith(alignLabelWithHint: (widget.maxLines ?? 2) > 1),
     );

@@ -2,6 +2,7 @@ import 'package:lumen_kit/src/foundation/lumen_decorations.dart';
 import 'package:lumen_kit/src/foundation/lumen_labeled.dart';
 import 'package:lumen_kit/src/foundation/lumen_pressable.dart';
 import 'package:lumen_kit/src/foundation/lumen_tokens.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -59,22 +60,30 @@ class LumenCheckbox extends StatelessWidget {
       null => false,
     });
 
+    final fill = isChecked || isIndeterminate
+        ? style.fill(LumenDecorations.accent(p, accent))
+        : null;
+    final markColor = fill == null
+        ? p.textPrimary
+        : lumenContrastingForeground(fill.colors, backdrop: p.surface, palette: p);
+
     final Widget box = AnimatedContainer(
       duration: LumenMotion.duration(context, kLumenFastDuration),
       width: 22,
       height: 22,
       decoration: BoxDecoration(
         borderRadius: style.radius(6),
-        gradient: style.fill(
-          isChecked || isIndeterminate ? LumenDecorations.accent(p, accent) : null,
-        ),
+        gradient: fill,
         color: (isChecked || isIndeterminate)
             ? null
             : p.surface.withValues(alpha: style.surfaceAlpha(0.7)),
-        border: style.borderAll(
-          color: (isChecked || isIndeterminate) ? accent : p.surfaceOutline.outlineAlpha(0.9),
-          width: 1.2,
-        ),
+        border: (isChecked || isIndeterminate)
+            ? lumenAccentBorder(accent, style: style, palette: p)
+            : style.borderAll(
+                color: p.surfaceOutline.outlineAlpha(0.9),
+                width: 1.2,
+                minOpacity: kLumenControlBorderOpacity,
+              ),
         boxShadow: style.shadows(
           (isChecked || isIndeterminate)
               ? <BoxShadow>[
@@ -88,9 +97,9 @@ class LumenCheckbox extends StatelessWidget {
         ),
       ),
       child: isIndeterminate
-          ? Center(child: Container(width: 10, height: 2, color: p.textPrimary))
+          ? Center(child: Container(width: 10, height: 2, color: markColor))
           : isChecked
-          ? Icon(Icons.check_rounded, size: 16, color: p.textPrimary)
+          ? Icon(Icons.check_rounded, size: 16, color: markColor)
           : null,
     );
 

@@ -2,6 +2,7 @@ import 'package:lumen_kit/src/foundation/lumen_decorations.dart';
 import 'package:lumen_kit/src/foundation/lumen_labeled.dart';
 import 'package:lumen_kit/src/foundation/lumen_pressable.dart';
 import 'package:lumen_kit/src/foundation/lumen_tokens.dart';
+import 'package:lumen_kit/src/theme/lumen_contrast.dart';
 import 'package:lumen_kit/src/theme/lumen_palette.dart';
 import 'package:lumen_kit/src/theme/lumen_style.dart';
 import 'package:material_ui/material_ui.dart';
@@ -57,10 +58,13 @@ class LumenSwitch extends StatelessWidget {
             ? accent.withValues(alpha: 0.25)
             : p.surface.withValues(alpha: style.surfaceAlpha(0.7)),
         borderRadius: style.radius(30),
-        border: style.borderAll(
-          color: value ? accent.withValues(alpha: 0.9) : p.surfaceOutline.outlineAlpha(0.8),
-          width: 1.2,
-        ),
+        border: value
+            ? lumenAccentBorder(accent.withValues(alpha: 0.9), style: style, palette: p)
+            : style.borderAll(
+                color: p.surfaceOutline.outlineAlpha(0.8),
+                width: 1.2,
+                minOpacity: kLumenControlBorderOpacity,
+              ),
         boxShadow: style.shadows(
           value
               ? <BoxShadow>[

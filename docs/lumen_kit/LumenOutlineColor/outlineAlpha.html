@@ -65,7 +65,7 @@
 <section class="desc markdown">
   <p>Applies <code>alpha</code> while preserving faint neutral outlines.</p>
 <p>For saturation below <code>0.15</code> and existing alpha below <code>0.35</code>, multiplies
-the existing alpha by <code>alpha / 0.2</code> and caps it at <code>0.28</code>. Other colors
+the existing alpha by <code>alpha / 0.12</code> and caps it at <code>0.5</code>. Other colors
 use the requested alpha directly.</p>
 </section>
 
@@ -74,12 +74,12 @@ use the requested alpha directly.</p>
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">Color outlineAlpha(double alpha) {
-  final faintNeutral = HSLColor.fromColor(this).saturation &lt; 0.15 &amp;&amp; a &lt; 0.35;
-  if (!faintNeutral) {
+  if (!_isFaintNeutral) {
     return withValues(alpha: alpha);
   }
-  &#47;&#47; Cap below 1: in light mode, `0.9` must not become black at 36% opacity.
-  return withValues(alpha: (a * (alpha &#47; 0.2)).clamp(0.0, 0.28));
+  &#47;&#47; Black at 50% is about 4:1 on a light surface: enough to identify a
+  &#47;&#47; control (3:1) without becoming a solid black border.
+  return withValues(alpha: (a * (alpha &#47; 0.12)).clamp(0.0, 0.5));
 }</code></pre>
 </section>
 
@@ -108,7 +108,7 @@ use the requested alpha directly.</p>
 <footer>
   <span class="no-break">
     lumen_kit
-      1.7.0
+      1.7.1
   </span>
   
 </footer>

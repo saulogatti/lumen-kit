@@ -261,9 +261,10 @@ final palette = LumenPalette.defaultDark().copyWith(primary: Colors.greenAccent)
 MaterialApp(theme: AppTheme.fromPalette(palette), home: ...);
 </code></pre>
 <h3 id="semantic-colors">Semantic colors</h3>
-<p><code>success</code> and <code>warning</code> use the <code>AppColors</code> defaults. <code>danger</code> uses
-<code>AppColors.danger</code> in dark palettes and the darker <code>AppColors.dangerLight</code> in
-light ones, which keeps AA contrast (4.5:1) on light surfaces. Pass your own
+<p><code>success</code>, <code>warning</code>, and <code>danger</code> use the <code>AppColors</code> defaults of the same
+name in dark palettes. Light palettes use the darker <code>AppColors.successLight</code>,
+<code>AppColors.warningLight</code>, and <code>AppColors.dangerLight</code>, which keep AA contrast
+(4.5:1) on light surfaces. Pass your own
 colors to <code>AppTheme.fromSeed</code> or <code>LumenPalette.fromSeed</code>, for example the
 Material error color, which already follows brightness:</p>
 <pre class="language-dart"><code class="language-dart">MaterialApp(
@@ -875,7 +876,7 @@ To use just the widgets, without any themes, import
 <footer>
   <span class="no-break">
     lumen_kit
-      1.7.0
+      1.7.1
   </span>
   
 </footer>

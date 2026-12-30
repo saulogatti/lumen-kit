@@ -132,22 +132,30 @@ class LumenTag extends StatelessWidget {
     final p = LumenThemeExt.of(context).palette;
     final style = LumenStyle.of(context);
     final c = color ?? p.primary;
+    final tint = c.withValues(alpha: 0.14);
+    final fg = lumenReadableAccent(c, p, fill: tint);
 
     final Widget content = Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: c.withValues(alpha: 0.14),
+        color: tint,
         borderRadius: style.radius(20),
-        border: style.borderAll(color: c.withValues(alpha: 0.55)),
+        border: lumenAccentBorder(
+          c.withValues(alpha: 0.55),
+          style: style,
+          palette: p,
+          width: 1,
+          container: true,
+        ),
       ),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         spacing: 4,
         children: <Widget>[
-          if (icon != null) Icon(icon, size: 12, color: c),
+          if (icon != null) Icon(icon, size: 12, color: fg),
           Text(
             label,
-            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: c),
+            style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: fg),
           ),
         ],
       ),

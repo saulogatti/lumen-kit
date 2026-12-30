@@ -1,6 +1,6 @@
 name: lumen_kit
 description: Flutter widget kit with configurable palettes and interchangeable styles (neon, flat, glass, soft, brutal).
-version: 1.7.0
+version: 1.7.1
 homepage: "https://github.com/saulogatti/lumen-kit"
 
 environment:
@@ -12,7 +12,7 @@ dependencies:
   flutter:
     sdk: flutter
 
-  material_ui: ^1.12.0
+  material_ui: ^1.14.0
 dev_dependencies:
   flutter_test:
     sdk: flutter

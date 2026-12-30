@@ -113,7 +113,7 @@ Widget build(BuildContext context) {
   final style = LumenStyle.of(context);
   final g = gradient ?? p.accentGradient;
   final glow = glowColor ?? p.secondary;
-  final track = trackColor ?? p.surfaceOutline.outlineAlpha(0.4);
+  final track = trackColor ?? p.surfaceOutline.trackAlpha(0.4);
 
   return _ProgressSemantics(
     label: semanticsLabel,
@@ -170,7 +170,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     lumen_kit
-      1.7.0
+      1.7.1
   </span>
   
 </footer>

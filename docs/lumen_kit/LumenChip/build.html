@@ -113,7 +113,8 @@ Widget build(BuildContext context) {
   final s = LumenStyle.of(context);
   final accent = accentColor ?? p.primary;
   final radius = s.radius(20);
-  final fg = selected ? accent : p.textSecondary;
+  final tint = accent.withValues(alpha: 0.16);
+  final fg = selected ? lumenReadableAccent(accent, p, fill: tint) : p.textSecondary;
   final leading = selected &amp;&amp; showCheckmark ? Icons.check_rounded : icon;
 
   return LumenPressable(
@@ -126,12 +127,11 @@ Widget build(BuildContext context) {
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
       decoration: BoxDecoration(
         borderRadius: radius,
-        color: selected
-            ? accent.withValues(alpha: 0.16)
-            : p.surface.withValues(alpha: s.surfaceAlpha(0.5)),
-        border: s.borderAll(
-          color: selected ? accent.withValues(alpha: 0.8) : accent.withValues(alpha: 0.35),
-          width: 1.2,
+        color: selected ? tint : p.surface.withValues(alpha: s.surfaceAlpha(0.5)),
+        border: lumenAccentBorder(
+          accent.withValues(alpha: selected ? 0.8 : 0.35),
+          style: s,
+          palette: p,
         ),
         boxShadow: s.shadows(
           selected
@@ -187,7 +187,7 @@ Widget build(BuildContext context) {
 <footer>
   <span class="no-break">
     lumen_kit
-      1.7.0
+      1.7.1
   </span>
   
 </footer>

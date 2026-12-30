@@ -61,7 +61,7 @@
 <li><span class="parameter" id="panel-param-radius"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">radius</span> = <span class="default-value">14</span>, </span></li>
 <li><span class="parameter" id="panel-param-fromAlpha"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">fromAlpha</span> = <span class="default-value">0.98</span>, </span></li>
 <li><span class="parameter" id="panel-param-toAlpha"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">toAlpha</span> = <span class="default-value">0.95</span>, </span></li>
-<li><span class="parameter" id="panel-param-borderAlpha"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">borderAlpha</span> = <span class="default-value">0.55</span>, </span></li>
+<li><span class="parameter" id="panel-param-borderAlpha"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">borderAlpha</span>, </span></li>
 <li><span class="parameter" id="panel-param-borderWidth"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">borderWidth</span> = <span class="default-value">1.2</span>, </span></li>
 <li><span class="parameter" id="panel-param-glowAlpha"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">glowAlpha</span> = <span class="default-value">0.3</span>, </span></li>
 <li><span class="parameter" id="panel-param-glowBlur"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a></span> <span class="parameter-name">glowBlur</span> = <span class="default-value">22</span>, </span></li>
@@ -75,6 +75,8 @@
 <section class="desc markdown">
   <p>Floating panel: gradient surface, border and glow in <code>accent</code>.</p>
 <p>Dialog base, tooltip, snackbar, toast and cards.</p>
+<p>The border is <code>accent</code> at 55% opacity, darkened on light palettes when
+it would be too faint. Set <code>borderAlpha</code> to use exactly that opacity.</p>
 </section>
 
 
@@ -88,7 +90,7 @@
   double radius = 14,
   double fromAlpha = 0.98,
   double toAlpha = 0.95,
-  double borderAlpha = 0.55,
+  double? borderAlpha,
   double borderWidth = 1.2,
   double glowAlpha = 0.3,
   double glowBlur = 22,
@@ -101,10 +103,18 @@
       p.backgroundMid.withValues(alpha: s.surfaceAlpha(toAlpha)),
     ),
   ),
-  border: s.borderAll(
-    color: accent.withValues(alpha: borderAlpha),
-    width: borderWidth,
-  ),
+  border: borderAlpha == null
+      ? lumenAccentBorder(
+          accent.withValues(alpha: 0.55),
+          style: s,
+          palette: p,
+          width: borderWidth,
+          container: true,
+        )
+      : s.borderAll(
+          color: accent.withValues(alpha: borderAlpha),
+          width: borderWidth,
+        ),
   boxShadow: s.shadows(&lt;BoxShadow&gt;[
     BoxShadow(
       color: accent.withValues(alpha: glowAlpha),
@@ -140,7 +150,7 @@
 <footer>
   <span class="no-break">
     lumen_kit
-      1.7.0
+      1.7.1
   </span>
   
 </footer>

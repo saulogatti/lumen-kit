@@ -12,6 +12,7 @@ import 'package:lumen_kit_example/sections/grid_section.dart';
 import 'package:lumen_kit_example/sections/panel_section.dart';
 import 'package:lumen_kit_example/sections/slivers_section.dart';
 import 'package:lumen_kit_example/sections/stepper_section.dart';
+import 'package:lumen_kit_example/sections/theme_colors_section.dart';
 import 'package:lumen_kit_example/sections/transitions_section.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -1103,7 +1104,7 @@ class _GalleryScreenState extends State<_GalleryScreen> {
 
 class _LumenExampleAppState extends State<LumenExampleApp> {
   late Brightness _brightness = widget.initialBrightness;
-  LumenPreset _preset = LumenPreset.neon;
+  GalleryColors _colors = const GalleryColors();
   String _style = 'neon';
   bool _useLumenColors = true;
   bool _useLumenStyle = true;
@@ -1112,7 +1113,7 @@ class _LumenExampleAppState extends State<LumenExampleApp> {
   Widget build(BuildContext context) {
     final materialTheme = ThemeData(brightness: _brightness);
     final palette = _useLumenColors
-        ? _preset.palette(brightness: _brightness)
+        ? _colors.palette(brightness: _brightness)
         : _materialPalette(materialTheme.colorScheme);
     final style = _useLumenStyle ? LumenStyle.presets[_style]! : _baseStyle;
 
@@ -1140,18 +1141,9 @@ class _LumenExampleAppState extends State<LumenExampleApp> {
               onChanged: (value) => setState(() => _useLumenColors = value),
             ),
             if (_useLumenColors)
-              Wrap(
-                spacing: 8,
-                runSpacing: 8,
-                children: <Widget>[
-                  for (final LumenPreset preset in LumenPreset.values)
-                    LumenTag(
-                      label: preset.name,
-                      color: preset.primary,
-                      icon: _preset == preset ? Icons.check_rounded : null,
-                      onTap: () => setState(() => _preset = preset),
-                    ),
-                ],
+              ThemeColorsSection(
+                value: _colors,
+                onChanged: (colors) => setState(() => _colors = colors),
               ),
             LumenSwitch(
               label: 'Component style',
