@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- The example gallery accepts custom colors: a primary and optional secondary
+  and tertiary accents, applied to every component through
+  `LumenPalette.fromSeed`.
 - **Visible change in light mode:** neutral outlines are darker. Unselected
   `LumenCheckbox`, `LumenRadio`, `LumenSwitch`, and empty `LumenPinField` cells
   reach 3:1 contrast, including in `LumenStyle.flat`. List tiles, tables,
