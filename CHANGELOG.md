@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.7.1
 
 - The example gallery accepts custom colors: a primary and optional secondary
   and tertiary accents, applied to every component through
